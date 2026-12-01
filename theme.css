@@ -19,3 +19,15 @@ body{background:var(--paper);color:#f4f7ff}
 @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-grid>.pricing-card:nth-child(3){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
 @media(max-width:650px){.pricing-grid{grid-template-columns:1fr}.pricing-grid>.pricing-card:nth-child(3){grid-column:auto;width:auto}}
 
+
+
+/* Scroll reveal and subtle 3D depth for the service directory */
+.service-list-grid{perspective:1400px;perspective-origin:50% 20%}
+.service-list-grid .service-tile{position:relative;overflow:hidden;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .55s ease,border-color .35s ease,box-shadow .35s ease;transition-delay:var(--reveal-delay,0ms)}
+.service-list-grid .service-tile:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#72b8ff88,transparent);opacity:0;transition:opacity .3s ease}
+.service-list-grid .service-tile:hover{transform:perspective(1000px) translateY(-7px) rotateX(1.5deg) rotateY(-1deg);border-color:#4b91ef;box-shadow:0 22px 42px #0008}
+.service-list-grid .service-tile:hover:before{opacity:1}
+.service-list-grid .service-tile.reveal-ready{opacity:0;transform:perspective(1000px) translateY(34px) rotateX(6deg) scale(.975)}
+.service-list-grid .service-tile.reveal-ready.is-visible{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0) scale(1)}
+.service-list-grid .service-tile.reveal-ready.is-visible:hover{transform:perspective(1000px) translateY(-7px) rotateX(1.5deg) rotateY(-1deg) scale(1.01)}
+@media(prefers-reduced-motion:reduce){.service-list-grid .service-tile,.service-list-grid .service-tile.reveal-ready{opacity:1;transform:none;transition:none}.service-list-grid .service-tile:hover,.service-list-grid .service-tile.reveal-ready.is-visible:hover{transform:none;box-shadow:none}}
