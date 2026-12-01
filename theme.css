@@ -16,6 +16,6 @@ body{background:var(--paper);color:#f4f7ff}
 .pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1120px}
 .pricing-card-trial{border-color:#347ce7;background:linear-gradient(145deg,#101f37,#0d1728)}
 .pricing-card-trial .plan-badge{background:#19345c;color:#cbe3ff}
-@media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.pricing-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-grid>.pricing-card:nth-child(3){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
+@media(max-width:650px){.pricing-grid{grid-template-columns:1fr}.pricing-grid>.pricing-card:nth-child(3){grid-column:auto;width:auto}}
 
