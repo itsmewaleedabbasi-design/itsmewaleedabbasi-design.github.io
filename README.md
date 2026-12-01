@@ -4,7 +4,9 @@ A responsive, static portfolio website for GitHub Pages.
 
 ## Pages
 - `index.html` — Marketing Solution home page and service overview
+- `pricing.html` — Three service plan options
 - `waleed.html` — Waleed Amjad Abbasi's separate professional profile
+- `pricing.html` — Basic and Ultra service plans
 - `styles.css` — Shared responsive styling
 - `script.js` — Mobile navigation and current footer year
 
@@ -15,6 +17,5 @@ Open `index.html` in a browser. No build step or package installation is needed.
 The included GitHub Actions workflow deploys the site when changes reach `main`. In the repository, open **Settings → Pages** and select **GitHub Actions** under **Build and deployment**. The public site will appear at `https://itsmewaleedabbasi-design.github.io/marketingsoulation/` after the first successful deployment.
 
 Before sharing publicly, replace the contact placeholder in `index.html` with your preferred email, WhatsApp, or LinkedIn details. Add your real headshot and confirmed business contact links when ready.
-
 
 
