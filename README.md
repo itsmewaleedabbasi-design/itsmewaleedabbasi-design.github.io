@@ -12,7 +12,9 @@ A responsive, static portfolio website for GitHub Pages.
 Open `index.html` in a browser. No build step or package installation is needed.
 
 ## Publish with GitHub Pages
-The included GitHub Actions workflow deploys the site when changes reach `main`. In the repository, open **Settings → Pages** and select **GitHub Actions** under **Build and deployment**. The public site will appear at `https://itsmewaleedabbasi-design.github.io/marketing-solution/` after the first successful deployment.
+The included GitHub Actions workflow deploys the site when changes reach `main`. In the repository, open **Settings → Pages** and select **GitHub Actions** under **Build and deployment**. The public site will appear at `https://itsmewaleedabbasi-design.github.io/marketingsoulation/` after the first successful deployment.
 
 Before sharing publicly, replace the contact placeholder in `index.html` with your preferred email, WhatsApp, or LinkedIn details. Add your real headshot and confirmed business contact links when ready.
+
+
 
