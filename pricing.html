@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css?v=trial-plan-2">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="theme.css?v=trial-agreement-2">
+  <script src="script.js?v=trial-agreement-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -54,7 +54,55 @@
             <li><span>✓</span> Equity Leverage</li>
             <li><span>✓</span> Predictive Analytics</li>
           </ul>
-          <a class="button button-outline" href="https://link.payoneer.com/Token?t=7898AFE7EB624D788CCF57EE15FF32C8&amp;src=pl" target="_blank" rel="noopener noreferrer">Start trial with Payoneer <span>↗</span></a>
+          <details class="trial-agreement" id="trial-agreement">
+            <summary>Read agreement and complete client details</summary>
+            <div class="agreement-copy">
+              <h4>MARKETING SOLUTION</h4>
+              <h3>ONE-MONTH EXCLUSIVE TRIAL SERVICE AGREEMENT</h3>
+              <p><b>Service Provider:</b> Waleed Amjad Abbasi<br><b>Business Name:</b> Marketing Solution<br><b>Website:</b> <a href="https://itsmewaleedabbasi-design.github.io">https://itsmewaleedabbasi-design.github.io</a><br><b>Plan:</b> All Advanced Features – Exclusive Trial<br><b>Total Payment:</b> $250 USD<br><b>Duration:</b> One Month</p>
+              <h4>1. Scope of Services</h4>
+              <p>Marketing Solution agrees to provide the Client with the following services to support their real estate business:</p>
+              <ol><li>12-Hour Virtual Assistant Support</li><li>Customer Support</li><li>Realtor Profile Management</li><li>Search Engine Optimization (SEO)</li><li>PPC Advertising</li><li>Lead Generation</li><li>Virtual Assistant Support</li><li>AI-Powered Targeting</li><li>Cold Calling</li><li>Digital Advertising</li><li>PPC Campaign Management</li><li>SMS &amp; Email Marketing</li><li>Lead Reactivation</li><li>Equity Leverage Support</li><li>Predictive Analytics</li></ol>
+              <p>All services will be delivered according to the Client's requirements and mutually agreed working schedule during the one-month trial period.</p>
+              <h4>2. Payment Terms</h4>
+              <ol><li>The Client agrees to pay a one-time fee of <b>$250 USD</b> before services begin.</li><li>The payment covers one full month of the services listed in this Agreement.</li><li><b>All payments are strictly NON-REFUNDABLE.</b> No refunds or partial refunds will be provided due to cancellation or dissatisfaction, except where required by applicable law.</li><li>This is a one-time payment and does not automatically renew.</li><li>Additional advertising budgets, software subscriptions, and third-party expenses are not included and require prior Client approval.</li></ol>
+              <h4>3. Service Delivery</h4>
+              <ol><li>Services begin after payment and completion of Client onboarding.</li><li>The Client will receive up to 12 hours of assistant support per day according to the agreed schedule.</li><li>The Client must provide necessary information, account access, marketing materials, and timely feedback.</li><li>Marketing and lead generation results depend on market conditions and prospect responses. No specific sales, appointments, revenue, or lead quantity is guaranteed unless agreed in writing.</li></ol>
+              <h4>4. Agreement Duration</h4><p>This Agreement remains valid for one (1) month from the agreed commencement date. It expires automatically unless both parties agree in writing to extend or renew the services.</p>
+              <h4>5. Confidentiality &amp; Compliance</h4><p>Both parties agree to protect confidential business information, customer data, and account credentials. Both parties will comply with applicable privacy, advertising, telemarketing, email, and SMS marketing regulations.</p>
+              <h4>6. Independent Contractor</h4><p>Waleed Amjad Abbasi operates independently under the business name Marketing Solution. This Agreement does not create an employment, partnership, or joint venture relationship.</p>
+              <h4>7. Entire Agreement</h4><p>This document represents the complete agreement between both parties. Any changes must be mutually approved in writing.</p>
+            </div>
+            <form id="trial-agreement-form" class="trial-agreement-form" action="https://formsubmit.co/ajax/itsmewaleedabbasi@gmail.com" method="POST">
+              <h4>CLIENT INFORMATION</h4>
+              <input type="hidden" name="_subject" value="New Marketing Solution Trial Agreement">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_url" value="https://itsmewaleedabbasi-design.github.io/pricing.html">
+              <div class="trial-form-grid">
+                <label>Full Legal Name<input name="full_legal_name" autocomplete="name" required></label>
+                <label>Real Estate Company / Brokerage<input name="brokerage" autocomplete="organization" required></label>
+                <label>Phone Number<input name="phone" type="tel" autocomplete="tel" required></label>
+                <label>DRE / License Number (if applicable)<input name="license_number"></label>
+                <label>Email Address<input name="email" type="email" autocomplete="email" required></label>
+                <label>Target Service Area<input name="service_area" required></label>
+                <label class="trial-form-wide">Billing Address<textarea name="billing_address" autocomplete="street-address" rows="2" required></textarea></label>
+                <label class="trial-form-wide">Typed Signature<input name="typed_signature" autocomplete="name" required><small>Enter your full name as your signature.</small></label>
+              </div>
+              <h4>CLIENT AUTHORIZATION &amp; CONSENT</h4>
+              <label class="trial-consent"><input type="checkbox" name="consent_agreement" required><span>I confirm that I have read and accepted this Service Agreement.</span></label>
+              <label class="trial-consent"><input type="checkbox" name="consent_payment" required><span>I authorize Marketing Solution to process my one-time payment of $250 USD.</span></label>
+              <label class="trial-consent"><input type="checkbox" name="consent_nonrefundable" required><span>I understand and agree that the $250 payment is strictly non-refundable, subject to applicable law.</span></label>
+              <label class="trial-consent"><input type="checkbox" name="consent_services" required><span>I authorize Marketing Solution to provide the services described in this Agreement.</span></label>
+              <label class="trial-consent"><input type="checkbox" name="consent_data_transfer" required><span>I consent to send these details through FormSubmit.co to Marketing Solution at itsmewaleedabbasi@gmail.com. FormSubmit says it retains submissions for 30 days.</span></label>
+              <p class="trial-form-note">Do not enter payment card or bank details here. Payoneer handles payment separately. <a href="privacy-payment.html">Read our privacy and payment notice</a>.</p>
+              <button class="button button-outline" type="submit" id="trial-agreement-submit">Submit agreement and continue</button>
+              <p id="trial-agreement-status" class="trial-agreement-status" role="status" aria-live="polite"></p>
+            </form>
+          </details>
+          <div id="trial-payment-panel" class="trial-payment-panel" hidden>
+            <p>Agreement submitted. Use the secure Payoneer link below to pay the $250 trial fee.</p>
+            <a class="button button-outline" href="https://link.payoneer.com/Token?t=7898AFE7EB624D788CCF57EE15FF32C8&amp;src=pl" target="_blank" rel="noopener noreferrer">Continue to Payoneer <span>↗</span></a>
+          </div>
         </article>
         <article class="pricing-card">
           <div class="pricing-card-top"><span class="plan-label">FOCUSED SUPPORT</span><span class="plan-badge">BASIC</span></div>
@@ -110,7 +158,7 @@
     </section>
     <section class="pricing-cta"><div class="section-wrap pricing-cta-inner"><div><div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> READY WHEN YOU ARE</div><h2>Let’s find your<br><em>right fit.</em></h2></div><div><p>Share your priorities and get started with the level of support that suits your team.</p><a class="button button-light" href="index.html#contact">Start a conversation <span>↗</span></a></div></div></section>
   </main>
-  <footer class="site-footer"><div class="footer-assurance"><b>Your privacy and payment:</b> This website has no contact form and does not collect personal information through forms. We will not call you. We never ask you to send us card or bank details. If you choose a plan, you can pay yourself by credit or debit card through Payoneer; payment details are handled directly by Payoneer. <a href="privacy-payment.html">Read the full notice</a>.</div><a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span>Marketing<span class="brand-light">Solution</span></span></a><span>Marketing support for real estate professionals.</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a href="privacy-payment.html">Privacy & payment</a></div><small>© <span id="year"></span> Marketing Solution</small></footer>
+  <footer class="site-footer"><div class="footer-assurance"><b>Your privacy and payment:</b> If you submit the Trial agreement, its client details and consent are sent through FormSubmit.co to Marketing Solution at itsmewaleedabbasi@gmail.com. FormSubmit says submissions are retained for 30 days. We do not request card or bank details; Payoneer handles checkout. We will not call you. <a href="privacy-payment.html">Read the full notice</a> · <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener noreferrer">FormSubmit privacy</a>.</div><a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span>Marketing<span class="brand-light">Solution</span></span></a><span>Marketing support for real estate professionals.</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a href="privacy-payment.html">Privacy & payment</a></div><small>© <span id="year"></span> Marketing Solution</small></footer>
 </body>
 </html>
 
