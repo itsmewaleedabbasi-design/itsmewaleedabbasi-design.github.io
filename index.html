@@ -12,6 +12,44 @@
   <link rel="stylesheet" href="styles.css?v=profile-photo-2">
   <link rel="stylesheet" href="theme.css?v=black-blue-2">
   <script src="script.js" defer></script>
+  <style>
+    #market-analysis{padding:94px 25px 86px}
+    #market-analysis .market-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end;margin-bottom:30px}
+    #market-analysis h2{font:750 clamp(34px,4.4vw,55px)/1.08 var(--heading);letter-spacing:-2px;margin:17px 0 0;color:#f4f7ff}
+    #market-analysis h2 em{font-style:normal;color:#68aaff}
+    #market-analysis .market-intro{max-width:520px;margin:0 0 4px;color:#aebdd4;font-size:14px;line-height:1.8}
+    #market-analysis .market-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    #market-analysis .market-metric{min-height:150px;padding:20px;border:1px solid #263a5a;border-radius:10px;background:linear-gradient(145deg,#0e1b30,#0a1220);box-shadow:0 18px 40px #0003}
+    #market-analysis .market-metric-label{display:block;min-height:28px;color:#8ba2c4;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
+    #market-analysis .market-metric strong{display:block;margin:12px 0 7px;color:#f5f8ff;font:800 clamp(28px,3vw,38px)/1 var(--heading);letter-spacing:-1.3px}
+    #market-analysis .market-metric p{margin:0;color:#a8b8d1;font-size:10px;line-height:1.65}
+    #market-analysis .market-metric p b{color:#80baff;font-weight:700}
+    #market-analysis .market-lower{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:14px}
+    #market-analysis .market-panel{padding:24px;border:1px solid #263a5a;border-radius:10px;background:#0b1423}
+    #market-analysis h3{margin:0;color:#eef5ff;font:700 19px/1.3 var(--heading);letter-spacing:-.4px}
+    #market-analysis .market-panel-intro{margin:8px 0 20px;color:#95a8c5;font-size:11px;line-height:1.7}
+    #market-analysis .market-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:170px;padding:10px 6px 0;border-bottom:1px solid #30415a;background:repeating-linear-gradient(to top,transparent 0,transparent 39px,#ffffff0c 40px)}
+    #market-analysis .market-bar{position:relative;display:flex;flex:1;align-items:flex-end;justify-content:center;height:100%}
+    #market-analysis .market-bar-fill{position:absolute;bottom:0;width:min(52px,72%);height:calc(var(--bar) * 1%);border-radius:6px 6px 0 0;background:linear-gradient(180deg,#76baff,#286cf2 78%,#1747ac);box-shadow:0 0 24px #3478e52e}
+    #market-analysis .market-bar:nth-child(n+4) .market-bar-fill{background:linear-gradient(180deg,#6aafff,#2366dc 75%,#183c83)}
+    #market-analysis .market-bar-value{position:absolute;bottom:calc(var(--bar) * 1% + 8px);color:#d4e8ff;font-size:10px;font-weight:700;white-space:nowrap}
+    #market-analysis .market-bar-year{position:absolute;bottom:-22px;color:#8fa3c1;font-size:9px}
+    #market-analysis .market-chart-note{margin:30px 0 0;color:#8095b5;font-size:9px;line-height:1.6}
+    #market-analysis .market-read-panel{background:radial-gradient(ellipse at 90% 0,#1b4d963b,transparent 45%),#0b1423}
+    #market-analysis .market-read-panel>p{margin:11px 0 17px;color:#acbdd5;font-size:11px;line-height:1.75}
+    #market-analysis .market-actions{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    #market-analysis .market-actions li{display:grid;grid-template-columns:22px 1fr;gap:9px;color:#c7d5e9;font-size:10px;line-height:1.6}
+    #market-analysis .market-actions li span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #315987;border-radius:50%;background:#142a48;color:#84bdff;font-weight:700}
+    #market-analysis .market-new-homes{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;padding:15px 20px;border:1px solid #28436a;border-radius:9px;background:linear-gradient(100deg,#101f37,#0b1423)}
+    #market-analysis .market-new-homes strong{color:#d8eaff;font:700 12px var(--heading)}
+    #market-analysis .market-new-homes span{color:#9fb2ce;font-size:10px;line-height:1.6}
+    #market-analysis .market-sources{margin:15px 0 0;color:#7389a9;font-size:9px;line-height:1.8}
+    #market-analysis .market-sources a{color:#82b9ff;text-decoration:underline;text-underline-offset:2px}
+    #market-analysis .market-sources a:hover{color:#c5e0ff}
+    @media(max-width:850px){#market-analysis .market-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#market-analysis .market-heading{grid-template-columns:1fr;gap:15px}#market-analysis .market-intro{max-width:680px}#market-analysis .market-lower{grid-template-columns:1fr}}
+    @media(max-width:520px){#market-analysis{padding:72px 20px}#market-analysis .market-metric{min-height:132px;padding:16px}#market-analysis .market-panel{padding:18px}#market-analysis .market-chart{gap:6px}#market-analysis .market-bar-fill{width:70%}}
+    @media(prefers-reduced-motion:reduce){#market-analysis *{scroll-behavior:auto}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -41,6 +79,52 @@
     </section>
 
     <section class="trust-strip"><div class="section-wrap trust-inner"><span>SUPPORTING THE WORK THAT MOVES YOUR BUSINESS FORWARD</span><div><b>Customer support</b><i></i><b>Real estate profiles</b><i></i><b>Digital marketing</b></div></div></section>
+
+    <section class="market-analysis section-wrap" id="market-analysis" aria-labelledby="market-analysis-title">
+      <div class="market-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> U.S. HOUSING MARKET · OCT–NOV 2026</div>
+          <h2 id="market-analysis-title">A shifting market.<br><em>Sharper follow-up.</em></h2>
+        </div>
+        <p class="market-intro">National resale activity cooled in October while prices edged up and available inventory grew. Mortgage costs remain a major part of the buyer conversation.</p>
+      </div>
+
+      <div class="market-metrics" aria-label="Latest U.S. housing indicators">
+        <article class="market-metric"><span class="market-metric-label">Existing-home sales</span><strong>3.75M</strong><p>October annualized pace · <b>−8.8% year over year</b></p></article>
+        <article class="market-metric"><span class="market-metric-label">Median resale price</span><strong>$416.7K</strong><p>October national median · <b>+0.4% year over year</b></p></article>
+        <article class="market-metric"><span class="market-metric-label">Existing-home supply</span><strong>5.1 mo.</strong><p>October inventory · compared with 4.4 months a year earlier</p></article>
+        <article class="market-metric"><span class="market-metric-label">30-year mortgage</span><strong>7.21%</strong><p>Freddie Mac weekly average · week of November 25</p></article>
+      </div>
+
+      <div class="market-lower">
+        <article class="market-panel">
+          <h3>From the 2021 peak to a steadier pace</h3>
+          <p class="market-panel-intro">Existing-home sales annualized pace, millions · NAR annual figures</p>
+          <div class="market-chart" role="img" aria-label="Existing-home sales: 6.12 million in 2021, 5.03 million in 2022, 4.09 million in 2023, 4.06 million in 2024 and 4.06 million in 2025.">
+            <div class="market-bar" style="--bar:100"><span class="market-bar-value">6.12</span><span class="market-bar-fill"></span><span class="market-bar-year">2021</span></div>
+            <div class="market-bar" style="--bar:82"><span class="market-bar-value">5.03</span><span class="market-bar-fill"></span><span class="market-bar-year">2022</span></div>
+            <div class="market-bar" style="--bar:67"><span class="market-bar-value">4.09</span><span class="market-bar-fill"></span><span class="market-bar-year">2023</span></div>
+            <div class="market-bar" style="--bar:66"><span class="market-bar-value">4.06</span><span class="market-bar-fill"></span><span class="market-bar-year">2024</span></div>
+            <div class="market-bar" style="--bar:66"><span class="market-bar-value">4.06</span><span class="market-bar-fill"></span><span class="market-bar-year">2025</span></div>
+          </div>
+          <p class="market-chart-note">Sales were about one-third below 2021 by 2025. The current October 2026 resale pace was lower still. Sources: <a href="https://www.nar.realtor/sites/default/files/documents/ehs-02-2024-breakouts-of-single-family-condo-and-co-op-2024-03-21.pdf" target="_blank" rel="noopener noreferrer">NAR 2021–23 sales table</a> and <a href="https://www.nar.realtor/sites/default/files/2026-05/ehs-04-2026-breakouts-of-single-family-condo-and-co-op-2026-05-11.pdf" target="_blank" rel="noopener noreferrer">NAR 2023–25 annual data</a>.</p>
+        </article>
+
+        <aside class="market-panel market-read-panel">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> WHAT THE DATA MAY MEAN FOR AGENTS</div>
+          <h3>Be visible. Stay responsive.</h3>
+          <p>With fewer existing-home transactions, more homes available and borrowing costs above 7%, buyers may take longer to decide. This is a national-level reading; local conditions vary.</p>
+          <ul class="market-actions">
+            <li><span>✓</span><div>Keep listing pages and Realtor profiles accurate and locally relevant.</div></li>
+            <li><span>✓</span><div>Make paid campaigns specific to the listing, audience and service area.</div></li>
+            <li><span>✓</span><div>Respond consistently and reconnect with older inquiries where permitted.</div></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="market-new-homes"><strong>New construction · October 2026</strong><span>701K annualized sales pace, up 7.5% year over year · $391,300 median new-home price, down 3.2% year over year · <a href="https://www.census.gov/construction/nrs/current/index.html" target="_blank" rel="noopener noreferrer">Census Bureau / HUD data</a></span></div>
+      <p class="market-sources">Snapshot sources: <a href="https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report" target="_blank" rel="noopener noreferrer">NAR Existing-Home Sales, October 2026</a> · <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener noreferrer">Freddie Mac PMMS, November 25, 2026</a>. Resale and new-home sales are separate series and both monthly sales figures are seasonally adjusted annual rates (annualized pace), not homes sold in that single month. Median prices are not averages. National statistics do not represent every local market or guarantee campaign results.</p>
+    </section>
 
     <section class="section-wrap services-section" id="services">
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> WHAT I CAN HELP WITH</div><h2>Marketing support,<br><em>made practical.</em></h2></div><p>From customer conversations to campaign execution, get dependable support for the everyday work that helps real estate businesses stay visible and organized.</p></div>
