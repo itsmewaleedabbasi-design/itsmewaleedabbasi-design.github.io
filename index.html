@@ -49,7 +49,44 @@
     @media(max-width:850px){#market-analysis .market-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#market-analysis .market-heading{grid-template-columns:1fr;gap:15px}#market-analysis .market-intro{max-width:680px}#market-analysis .market-lower{grid-template-columns:1fr}}
     @media(max-width:520px){#market-analysis{padding:72px 20px}#market-analysis .market-metric{min-height:132px;padding:16px}#market-analysis .market-panel{padding:18px}#market-analysis .market-chart{gap:6px}#market-analysis .market-bar-fill{width:70%}}
     @media(prefers-reduced-motion:reduce){#market-analysis *{scroll-behavior:auto}}
-  </style>
+      .price-comparison{position:relative;padding:82px 25px 76px}
+    .price-comparison:before{position:absolute;inset:0 5.5%;z-index:-1;border:1px solid #1d3151;border-radius:18px;background:radial-gradient(ellipse at 12% 0,#1d56a526,transparent 44%),linear-gradient(135deg,#0b1423,#0a101c 65%,#0c1830);content:""}
+    .price-comparison-heading{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:end;margin:0 auto 27px;max-width:1100px}
+    .price-comparison h2{margin:14px 0 0;color:#f4f7ff;font:750 clamp(34px,4.3vw,52px)/1.07 var(--heading);letter-spacing:-1.8px}
+    .price-comparison h2 em{color:#68aaff;font-style:normal}
+    .price-comparison-heading>p{max-width:490px;margin:0 0 5px;color:#aebdd4;font-size:13px;line-height:1.8}
+    .price-comparison-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:15px;max-width:1100px;margin:0 auto}
+    .price-plans-panel,.price-market-panel{padding:22px;border:1px solid #263a5a;border-radius:13px;background:#0a1220d9;box-shadow:0 20px 50px #0003}
+    .price-plans-panel{background:radial-gradient(ellipse at 0 0,#1c62c527,transparent 45%),#0a1220}
+    .comparison-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid #ffffff14}
+    .comparison-kicker{color:#80baff;font-size:9px;font-weight:800;letter-spacing:1px}
+    .comparison-caption{color:#788eaf;font-size:9px;text-align:right}
+    .comparison-plan-list{display:grid;gap:10px;padding:17px 0 15px}
+    .comparison-plan{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 13px;border:1px solid #263957;border-radius:9px;background:linear-gradient(110deg,#101d31,#0c1524)}
+    .comparison-plan-ultra{border-color:#3479d6;background:linear-gradient(110deg,#142c4d,#0e192b);box-shadow:inset 3px 0 #55a7ff,0 8px 24px #1458a41a}
+    .comparison-plan-trial{background:#0c1421}
+    .comparison-plan-name{color:#e7f1ff;font:700 13px var(--heading)}
+    .comparison-plan-name small{display:block;margin-top:4px;color:#8ea3c2;font:400 9px/1.5 var(--body)}
+    .comparison-plan>strong{color:#f5f8ff;font:800 21px/1 var(--heading);letter-spacing:-.6px;white-space:nowrap}
+    .comparison-plan>strong span{display:block;margin-top:5px;color:#8ca4c5;font:500 9px var(--body);letter-spacing:0;text-align:right}
+    .comparison-plans-link{display:flex;align-items:center;justify-content:space-between;padding-top:1px;color:#83baff;font-size:10px;font-weight:700}
+    .comparison-plans-link span{font-size:15px}
+    .comparison-benchmark-list{display:grid;gap:12px;padding-top:16px}
+    .comparison-benchmark{padding:0 0 10px;border-bottom:1px solid #ffffff12}
+    .comparison-benchmark:last-child{padding-bottom:0;border:0}
+    .comparison-benchmark-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .comparison-benchmark-top>b,.comparison-benchmark-top span>b{display:block;color:#dce8f8;font-size:10px;font-weight:700}
+    .comparison-benchmark-top span small{display:block;margin-top:2px;color:#8297b4;font-size:9px}
+    .comparison-benchmark-top>strong{color:#c8deff;font:750 14px/1.2 var(--heading);text-align:right;white-space:nowrap}
+    .comparison-benchmark-top>strong small{margin-left:3px;color:#8398b5;font:400 9px var(--body)}
+    .comparison-meter{height:4px;margin:8px 0 5px;border-radius:8px;background:#18263c;overflow:hidden}
+    .comparison-meter i{display:block;width:var(--meter-width);height:100%;margin-left:var(--meter-start);border-radius:8px;background:linear-gradient(90deg,#3e79e4,#70baff);box-shadow:0 0 12px #4c9cff66}
+    .comparison-benchmark>a{color:#78b4ff;font-size:8px;text-underline-offset:2px}
+    .comparison-benchmark>a:hover{text-decoration:underline}
+    .comparison-disclaimer{max-width:1100px;margin:15px auto 0;color:#8194b1;font-size:9px;line-height:1.7}
+    @media(max-width:850px){.price-comparison-heading{grid-template-columns:1fr;gap:12px}.price-comparison-grid{grid-template-columns:1fr}.price-comparison-heading>p{max-width:700px}}
+    @media(max-width:520px){.price-comparison{padding:64px 20px 58px}.price-comparison:before{inset:0 10px;border-radius:14px}.price-plans-panel,.price-market-panel{padding:16px}.comparison-caption{max-width:118px}.comparison-benchmark-top span small{max-width:170px}.comparison-benchmark-top>strong{font-size:12px}}
+</style>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -124,6 +161,64 @@
 
       <div class="market-new-homes"><strong>New construction · October 2026</strong><span>701K annualized sales pace, up 7.5% year over year · $391,300 median new-home price, down 3.2% year over year · <a href="https://www.census.gov/construction/nrs/current/index.html" target="_blank" rel="noopener noreferrer">Census Bureau / HUD data</a></span></div>
       <p class="market-sources">Snapshot sources: <a href="https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report" target="_blank" rel="noopener noreferrer">NAR Existing-Home Sales, October 2026</a> · <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener noreferrer">Freddie Mac PMMS, November 25, 2026</a>. Resale and new-home sales are separate series and both monthly sales figures are seasonally adjusted annual rates (annualized pace), not homes sold in that single month. Median prices are not averages. National statistics do not represent every local market or guarantee campaign results.</p>
+    </section>
+
+    <section class="section-wrap price-comparison" id="price-comparison" aria-labelledby="price-comparison-title">
+      <div class="price-comparison-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> U.S. SERVICE PRICE SNAPSHOT</div>
+          <h2 id="price-comparison-title">Compare the cost.<br><em>See the support.</em></h2>
+        </div>
+        <p>See Marketing Solution’s plans beside published U.S. pricing for virtual assistant, PPC management, and SEO services.</p>
+      </div>
+
+      <div class="price-comparison-grid">
+        <article class="price-plans-panel">
+          <div class="comparison-panel-heading"><span class="comparison-kicker">MARKETING SOLUTION</span><span class="comparison-caption">Your plan options</span></div>
+          <div class="comparison-plan-list">
+            <div class="comparison-plan comparison-plan-basic">
+              <span class="comparison-plan-name">Basic <small>9 services · 6-hour workday</small></span>
+              <strong>$450<span>/month</span></strong>
+            </div>
+            <div class="comparison-plan comparison-plan-ultra">
+              <span class="comparison-plan-name">Ultra <small>All 14 services · 12-hour assistant</small></span>
+              <strong>$900<span>/month</span></strong>
+            </div>
+            <div class="comparison-plan comparison-plan-trial">
+              <span class="comparison-plan-name">Trial <small>All 14 services · 12-hour assistant</small></span>
+              <strong>$250<span> / one month</span></strong>
+            </div>
+          </div>
+          <a class="comparison-plans-link" href="pricing.html">Explore all plans <span>↗</span></a>
+        </article>
+
+        <article class="price-market-panel">
+          <div class="comparison-panel-heading"><span class="comparison-kicker">PUBLISHED U.S. PRICE REFERENCES</span><span class="comparison-caption">Provider pricing · scope varies</span></div>
+          <div class="comparison-benchmark-list">
+            <div class="comparison-benchmark">
+              <div class="comparison-benchmark-top"><span><b>U.S.-based part-time VA</b><small>BELAY published typical monthly cost</small></span><strong>$1,200–$3,000<small>/ month</small></strong></div>
+              <div class="comparison-meter" aria-hidden="true"><i style="--meter-start:16%;--meter-width:24%"></i></div>
+              <a href="https://resources.belaysolutions.com/belay-faq-how-much-does-it-cost-to-hire-a-virtual-assistant-in-the-us" target="_blank" rel="noopener noreferrer">Source: BELAY ↗</a>
+            </div>
+            <div class="comparison-benchmark">
+              <div class="comparison-benchmark-top"><span><b>Managed VA plan</b><small>MyOutDesk · 24-month plan, per VA</small></span><strong>$1,988<small>/ month</small></strong></div>
+              <div class="comparison-meter" aria-hidden="true"><i style="--meter-start:26.5%;--meter-width:1%"></i></div>
+              <a href="https://addava.myoutdesk.com/" target="_blank" rel="noopener noreferrer">Source: MyOutDesk pricing ↗</a>
+            </div>
+            <div class="comparison-benchmark">
+              <div class="comparison-benchmark-top"><span><b>PPC management</b><small>WebFX Lite · ad spend billed separately</small></span><strong>$750<small>/ month</small></strong></div>
+              <div class="comparison-meter" aria-hidden="true"><i style="--meter-start:10%;--meter-width:1%"></i></div>
+              <a href="https://www.webfx.com/ppc/services/consultants/" target="_blank" rel="noopener noreferrer">Source: WebFX · $1,200 initial optimization ↗</a>
+            </div>
+            <div class="comparison-benchmark">
+              <div class="comparison-benchmark-top"><span><b>SEO agency retainer</b><small>WebFX guide · published monthly range</small></span><strong>$1,500–$7,500<small>/ month</small></strong></div>
+              <div class="comparison-meter" aria-hidden="true"><i style="--meter-start:20%;--meter-width:80%"></i></div>
+              <a href="https://www.webfx.com/marketing-guides/pdfs/download/seo-pricing.pdf#page=5" target="_blank" rel="noopener noreferrer">Source: WebFX SEO pricing guide ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="comparison-disclaimer">These are published U.S. price points, not identical packages: service scope, hours, provider location, contract terms, and setup costs differ. Marketing Solution plan details are shown as listed on its pricing page. Advertising media spend, software, and third-party expenses may be separate. Prices can change; check each provider for current terms.</p>
     </section>
 
     <section class="section-wrap insight-teaser" aria-labelledby="insight-teaser-title">
