@@ -10,80 +10,80 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=profile-photo-2">
-  <link rel="stylesheet" href="theme.css?v=navy-gold-20261203">
+  <link rel="stylesheet" href="theme.css?v=interactive-insights-20261203">
   <script src="script.js" defer></script>
   <style>
     #market-analysis{padding:94px 25px 86px}
     #market-analysis .market-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end;margin-bottom:30px}
-    #market-analysis h2{font:750 clamp(34px,4.4vw,55px)/1.08 var(--heading);letter-spacing:-2px;margin:17px 0 0;color:#fdfaf6}
-    #market-analysis h2 em{font-style:normal;color:#dfbf88}
-    #market-analysis .market-intro{max-width:520px;margin:0 0 4px;color:#cfc5b3;font-size:14px;line-height:1.8}
+    #market-analysis h2{font:750 clamp(34px,4.4vw,55px)/1.08 var(--heading);letter-spacing:-2px;margin:17px 0 0;color:#f4f7ff}
+    #market-analysis h2 em{font-style:normal;color:#68aaff}
+    #market-analysis .market-intro{max-width:520px;margin:0 0 4px;color:#aebdd4;font-size:14px;line-height:1.8}
     #market-analysis .market-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-    #market-analysis .market-metric{min-height:150px;padding:20px;border:1px solid #53452d;border-radius:10px;background:linear-gradient(145deg,#0e1b30,#0a1220);box-shadow:0 18px 40px #0003}
-    #market-analysis .market-metric-label{display:block;min-height:28px;color:#bcad93;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
-    #market-analysis .market-metric strong{display:block;margin:12px 0 7px;color:#fdfbf7;font:800 clamp(28px,3vw,38px)/1 var(--heading);letter-spacing:-1.3px}
-    #market-analysis .market-metric p{margin:0;color:#cbc0ae;font-size:10px;line-height:1.65}
-    #market-analysis .market-metric p b{color:#e4c99b;font-weight:700}
+    #market-analysis .market-metric{min-height:150px;padding:20px;border:1px solid #263a5a;border-radius:10px;background:linear-gradient(145deg,#0e1b30,#0a1220);box-shadow:0 18px 40px #0003}
+    #market-analysis .market-metric-label{display:block;min-height:28px;color:#8ba2c4;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
+    #market-analysis .market-metric strong{display:block;margin:12px 0 7px;color:#f5f8ff;font:800 clamp(28px,3vw,38px)/1 var(--heading);letter-spacing:-1.3px}
+    #market-analysis .market-metric p{margin:0;color:#a8b8d1;font-size:10px;line-height:1.65}
+    #market-analysis .market-metric p b{color:#80baff;font-weight:700}
     #market-analysis .market-lower{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:14px}
-    #market-analysis .market-panel{padding:24px;border:1px solid #53452d;border-radius:10px;background:#0b1423}
-    #market-analysis h3{margin:0;color:#fbf8f2;font:700 19px/1.3 var(--heading);letter-spacing:-.4px}
-    #market-analysis .market-panel-intro{margin:8px 0 20px;color:#beb29c;font-size:11px;line-height:1.7}
-    #market-analysis .market-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:170px;padding:10px 6px 0;border-bottom:1px solid #544936;background:repeating-linear-gradient(to top,transparent 0,transparent 39px,#ffffff0c 40px)}
+    #market-analysis .market-panel{padding:24px;border:1px solid #263a5a;border-radius:10px;background:#0b1423}
+    #market-analysis h3{margin:0;color:#eef5ff;font:700 19px/1.3 var(--heading);letter-spacing:-.4px}
+    #market-analysis .market-panel-intro{margin:8px 0 20px;color:#95a8c5;font-size:11px;line-height:1.7}
+    #market-analysis .market-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:170px;padding:10px 6px 0;border-bottom:1px solid #30415a;background:repeating-linear-gradient(to top,transparent 0,transparent 39px,#ffffff0c 40px)}
     #market-analysis .market-bar{position:relative;display:flex;flex:1;align-items:flex-end;justify-content:center;height:100%}
-    #market-analysis .market-bar-fill{position:absolute;bottom:0;width:min(52px,72%);height:calc(var(--bar) * 1%);border-radius:6px 6px 0 0;background:linear-gradient(180deg,#e2c593,#cf9f4b 78%,#97702c);box-shadow:0 0 24px #cc9d4d2e}
-    #market-analysis .market-bar:nth-child(n+4) .market-bar-fill{background:linear-gradient(180deg,#e0c089,#c2913d 75%,#745827)}
-    #market-analysis .market-bar-value{position:absolute;bottom:calc(var(--bar) * 1% + 8px);color:#f6eddd;font-size:10px;font-weight:700;white-space:nowrap}
-    #market-analysis .market-bar-year{position:absolute;bottom:-22px;color:#baad96;font-size:9px}
-    #market-analysis .market-chart-note{margin:30px 0 0;color:#aea087;font-size:9px;line-height:1.6}
-    #market-analysis .market-read-panel{background:radial-gradient(ellipse at 90% 0,#85642c3b,transparent 45%),#0b1423}
-    #market-analysis .market-read-panel>p{margin:11px 0 17px;color:#cfc4b2;font-size:11px;line-height:1.75}
+    #market-analysis .market-bar-fill{position:absolute;bottom:0;width:min(52px,72%);height:calc(var(--bar) * 1%);border-radius:6px 6px 0 0;background:linear-gradient(180deg,#76baff,#286cf2 78%,#1747ac);box-shadow:0 0 24px #3478e52e}
+    #market-analysis .market-bar:nth-child(n+4) .market-bar-fill{background:linear-gradient(180deg,#6aafff,#2366dc 75%,#183c83)}
+    #market-analysis .market-bar-value{position:absolute;bottom:calc(var(--bar) * 1% + 8px);color:#d4e8ff;font-size:10px;font-weight:700;white-space:nowrap}
+    #market-analysis .market-bar-year{position:absolute;bottom:-22px;color:#8fa3c1;font-size:9px}
+    #market-analysis .market-chart-note{margin:30px 0 0;color:#8095b5;font-size:9px;line-height:1.6}
+    #market-analysis .market-read-panel{background:radial-gradient(ellipse at 90% 0,#1b4d963b,transparent 45%),#0b1423}
+    #market-analysis .market-read-panel>p{margin:11px 0 17px;color:#acbdd5;font-size:11px;line-height:1.75}
     #market-analysis .market-actions{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-    #market-analysis .market-actions li{display:grid;grid-template-columns:22px 1fr;gap:9px;color:#e4dbcc;font-size:10px;line-height:1.6}
-    #market-analysis .market-actions li span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #7b643d;border-radius:50%;background:#142a48;color:#e5cb9e;font-weight:700}
-    #market-analysis .market-new-homes{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;padding:15px 20px;border:1px solid #614f31;border-radius:9px;background:linear-gradient(100deg,#101f37,#0b1423)}
-    #market-analysis .market-new-homes strong{color:#f7efe0;font:700 12px var(--heading)}
-    #market-analysis .market-new-homes span{color:#c7bba6;font-size:10px;line-height:1.6}
-    #market-analysis .market-sources{margin:15px 0 0;color:#a1937b;font-size:9px;line-height:1.8}
-    #market-analysis .market-sources a{color:#e5ca9c;text-decoration:underline;text-underline-offset:2px}
-    #market-analysis .market-sources a:hover{color:#f3e6d1}
+    #market-analysis .market-actions li{display:grid;grid-template-columns:22px 1fr;gap:9px;color:#c7d5e9;font-size:10px;line-height:1.6}
+    #market-analysis .market-actions li span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #315987;border-radius:50%;background:#142a48;color:#84bdff;font-weight:700}
+    #market-analysis .market-new-homes{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;padding:15px 20px;border:1px solid #28436a;border-radius:9px;background:linear-gradient(100deg,#101f37,#0b1423)}
+    #market-analysis .market-new-homes strong{color:#d8eaff;font:700 12px var(--heading)}
+    #market-analysis .market-new-homes span{color:#9fb2ce;font-size:10px;line-height:1.6}
+    #market-analysis .market-sources{margin:15px 0 0;color:#7389a9;font-size:9px;line-height:1.8}
+    #market-analysis .market-sources a{color:#82b9ff;text-decoration:underline;text-underline-offset:2px}
+    #market-analysis .market-sources a:hover{color:#c5e0ff}
     @media(max-width:850px){#market-analysis .market-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#market-analysis .market-heading{grid-template-columns:1fr;gap:15px}#market-analysis .market-intro{max-width:680px}#market-analysis .market-lower{grid-template-columns:1fr}}
     @media(max-width:520px){#market-analysis{padding:72px 20px}#market-analysis .market-metric{min-height:132px;padding:16px}#market-analysis .market-panel{padding:18px}#market-analysis .market-chart{gap:6px}#market-analysis .market-bar-fill{width:70%}}
     @media(prefers-reduced-motion:reduce){#market-analysis *{scroll-behavior:auto}}
       .price-comparison{position:relative;padding:82px 25px 76px}
-    .price-comparison:before{position:absolute;inset:0 5.5%;z-index:-1;border:1px solid #1d3151;border-radius:18px;background:radial-gradient(ellipse at 12% 0,#926e3026,transparent 44%),linear-gradient(135deg,#0b1423,#0a101c 65%,#0c1830);content:""}
+    .price-comparison:before{position:absolute;inset:0 5.5%;z-index:-1;border:1px solid #1d3151;border-radius:18px;background:radial-gradient(ellipse at 12% 0,#1d56a526,transparent 44%),linear-gradient(135deg,#0b1423,#0a101c 65%,#0c1830);content:""}
     .price-comparison-heading{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:end;margin:0 auto 27px;max-width:1100px}
-    .price-comparison h2{margin:14px 0 0;color:#fdfaf6;font:750 clamp(34px,4.3vw,52px)/1.07 var(--heading);letter-spacing:-1.8px}
-    .price-comparison h2 em{color:#dfbf88;font-style:normal}
-    .price-comparison-heading>p{max-width:490px;margin:0 0 5px;color:#cfc5b3;font-size:13px;line-height:1.8}
+    .price-comparison h2{margin:14px 0 0;color:#f4f7ff;font:750 clamp(34px,4.3vw,52px)/1.07 var(--heading);letter-spacing:-1.8px}
+    .price-comparison h2 em{color:#68aaff;font-style:normal}
+    .price-comparison-heading>p{max-width:490px;margin:0 0 5px;color:#aebdd4;font-size:13px;line-height:1.8}
     .price-comparison-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:15px;max-width:1100px;margin:0 auto}
-    .price-plans-panel,.price-market-panel{padding:22px;border:1px solid #53452d;border-radius:13px;background:#0a1220d9;box-shadow:0 20px 50px #0003}
-    .price-plans-panel{background:radial-gradient(ellipse at 0 0,#ad813427,transparent 45%),#0a1220}
+    .price-plans-panel,.price-market-panel{padding:22px;border:1px solid #263a5a;border-radius:13px;background:#0a1220d9;box-shadow:0 20px 50px #0003}
+    .price-plans-panel{background:radial-gradient(ellipse at 0 0,#1c62c527,transparent 45%),#0a1220}
     .comparison-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid #ffffff14}
-    .comparison-kicker{color:#e4c99b;font-size:9px;font-weight:800;letter-spacing:1px}
-    .comparison-caption{color:#a79980;font-size:9px;text-align:right}
+    .comparison-kicker{color:#80baff;font-size:9px;font-weight:800;letter-spacing:1px}
+    .comparison-caption{color:#788eaf;font-size:9px;text-align:right}
     .comparison-plan-list{display:grid;gap:10px;padding:17px 0 15px}
-    .comparison-plan{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 13px;border:1px solid #50432d;border-radius:9px;background:linear-gradient(110deg,#101d31,#0c1524)}
-    .comparison-plan-ultra{border-color:#bf954b;background:linear-gradient(110deg,#142c4d,#0e192b);box-shadow:inset 3px 0 #dbb779,0 8px 24px #906a281a}
+    .comparison-plan{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 13px;border:1px solid #263957;border-radius:9px;background:linear-gradient(110deg,#101d31,#0c1524)}
+    .comparison-plan-ultra{border-color:#3479d6;background:linear-gradient(110deg,#142c4d,#0e192b);box-shadow:inset 3px 0 #55a7ff,0 8px 24px #1458a41a}
     .comparison-plan-trial{background:#0c1421}
-    .comparison-plan-name{color:#faf5ec;font:700 13px var(--heading)}
-    .comparison-plan-name small{display:block;margin-top:4px;color:#bbad95;font:400 9px/1.5 var(--body)}
-    .comparison-plan>strong{color:#fdfbf7;font:800 21px/1 var(--heading);letter-spacing:-.6px;white-space:nowrap}
-    .comparison-plan>strong span{display:block;margin-top:5px;color:#bdae94;font:500 9px var(--body);letter-spacing:0;text-align:right}
-    .comparison-plans-link{display:flex;align-items:center;justify-content:space-between;padding-top:1px;color:#e5cb9d;font-size:10px;font-weight:700}
+    .comparison-plan-name{color:#e7f1ff;font:700 13px var(--heading)}
+    .comparison-plan-name small{display:block;margin-top:4px;color:#8ea3c2;font:400 9px/1.5 var(--body)}
+    .comparison-plan>strong{color:#f5f8ff;font:800 21px/1 var(--heading);letter-spacing:-.6px;white-space:nowrap}
+    .comparison-plan>strong span{display:block;margin-top:5px;color:#8ca4c5;font:500 9px var(--body);letter-spacing:0;text-align:right}
+    .comparison-plans-link{display:flex;align-items:center;justify-content:space-between;padding-top:1px;color:#83baff;font-size:10px;font-weight:700}
     .comparison-plans-link span{font-size:15px}
     .comparison-benchmark-list{display:grid;gap:12px;padding-top:16px}
     .comparison-benchmark{padding:0 0 10px;border-bottom:1px solid #ffffff12}
     .comparison-benchmark:last-child{padding-bottom:0;border:0}
     .comparison-benchmark-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .comparison-benchmark-top>b,.comparison-benchmark-top span>b{display:block;color:#f4ede0;font-size:10px;font-weight:700}
-    .comparison-benchmark-top span small{display:block;margin-top:2px;color:#ada089;font-size:9px}
-    .comparison-benchmark-top>strong{color:#f3e8d4;font:750 14px/1.2 var(--heading);text-align:right;white-space:nowrap}
-    .comparison-benchmark-top>strong small{margin-left:3px;color:#aea18a;font:400 9px var(--body)}
+    .comparison-benchmark-top>b,.comparison-benchmark-top span>b{display:block;color:#dce8f8;font-size:10px;font-weight:700}
+    .comparison-benchmark-top span small{display:block;margin-top:2px;color:#8297b4;font-size:9px}
+    .comparison-benchmark-top>strong{color:#c8deff;font:750 14px/1.2 var(--heading);text-align:right;white-space:nowrap}
+    .comparison-benchmark-top>strong small{margin-left:3px;color:#8398b5;font:400 9px var(--body)}
     .comparison-meter{height:4px;margin:8px 0 5px;border-radius:8px;background:#18263c;overflow:hidden}
-    .comparison-meter i{display:block;width:var(--meter-width);height:100%;margin-left:var(--meter-start);border-radius:8px;background:linear-gradient(90deg,#cda155,#e1c38e);box-shadow:0 0 12px #d9b37266}
-    .comparison-benchmark>a{color:#e3c694;font-size:8px;text-underline-offset:2px}
+    .comparison-meter i{display:block;width:var(--meter-width);height:100%;margin-left:var(--meter-start);border-radius:8px;background:linear-gradient(90deg,#3e79e4,#70baff);box-shadow:0 0 12px #4c9cff66}
+    .comparison-benchmark>a{color:#78b4ff;font-size:8px;text-underline-offset:2px}
     .comparison-benchmark>a:hover{text-decoration:underline}
-    .comparison-disclaimer{max-width:1100px;margin:15px auto 0;color:#aa9e88;font-size:9px;line-height:1.7}
+    .comparison-disclaimer{max-width:1100px;margin:15px auto 0;color:#8194b1;font-size:9px;line-height:1.7}
     @media(max-width:850px){.price-comparison-heading{grid-template-columns:1fr;gap:12px}.price-comparison-grid{grid-template-columns:1fr}.price-comparison-heading>p{max-width:700px}}
     @media(max-width:520px){.price-comparison{padding:64px 20px 58px}.price-comparison:before{inset:0 10px;border-radius:14px}.price-plans-panel,.price-market-panel{padding:16px}.comparison-caption{max-width:118px}.comparison-benchmark-top span small{max-width:170px}.comparison-benchmark-top>strong{font-size:12px}}
 </style>
