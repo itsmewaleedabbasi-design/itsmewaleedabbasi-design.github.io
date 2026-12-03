@@ -29,7 +29,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - name: Deploy to GitHub Pages
+      - name: Wait for Pages artifact availability\n        run: sleep 5\n      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
 
