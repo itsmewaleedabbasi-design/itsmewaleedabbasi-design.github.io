@@ -217,3 +217,12 @@ body{background:var(--paper);color:#f4f7ff}
  .case-study-disclosure .button{margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){.insight-teaser-card,.insights-card,.funnel-track i{transition:none}}
+
+/* Soft scroll reveals for the navy-blue homepage */
+.home-page .scroll-reveal{opacity:0;transform:translate3d(0,24px,0) scale(.99);transition:opacity .62s ease,transform .72s cubic-bezier(.2,.72,.22,1);transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
+.home-page .scroll-reveal-from-left{transform:translate3d(-22px,10px,0) scale(.99)}
+.home-page .scroll-reveal-from-right{transform:translate3d(22px,10px,0) scale(.99)}
+.home-page .scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.home-page .service-card.scroll-reveal.is-visible:hover,.home-page .insight-teaser-card.scroll-reveal.is-visible:hover{transform:translate3d(0,-5px,0) scale(1)}
+.home-page .home-review-card.scroll-reveal.is-visible:hover{transform:translate3d(0,-4px,0) scale(1)}
+@media(prefers-reduced-motion:reduce){.home-page .scroll-reveal,.home-page .scroll-reveal-from-left,.home-page .scroll-reveal-from-right,.home-page .scroll-reveal.is-visible,.home-page .service-card.scroll-reveal.is-visible:hover,.home-page .insight-teaser-card.scroll-reveal.is-visible:hover,.home-page .home-review-card.scroll-reveal.is-visible:hover{opacity:1;transform:none;transition:none;will-change:auto}}
