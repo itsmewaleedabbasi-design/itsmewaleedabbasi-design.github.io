@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\n\nSitemap: https://itsmewaleedabbasi-design.github.io/sitemap.xml\n
