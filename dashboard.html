@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Enter monthly advertising data to explore real estate campaign funnel and performance metrics in your browser.">
+  <title>Interactive Analytics Dashboard | Marketing Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=black-blue-1">
+  <link rel="stylesheet" href="theme.css?v=interactive-insights-20261203">
+  <script src="script.js" defer></script>
+  <script src="insights.js" defer></script>
+</head>
+<body class="insight-page">
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Marketing Solution home"><span class="brand-mark">M</span><span>Marketing<span class="brand-light">Solution</span></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a class="active" href="insights.html">Insights</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a class="nav-cta" href="index.html#contact">Let’s talk <span>↗</span></a>
+  </nav>
+</header>
+<main><section class="section-wrap page-hero insights-hero">
+  <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE CAMPAIGN VIEW</div>
+  <h1>See the path from<br><em>click to closing.</em></h1>
+  <p>Enter your own monthly campaign totals to view funnel conversion and advertising cost metrics. The example begins at zero; it is not client data.</p>
+  <div class="insight-page-nav"><a href="insights.html">← Insights</a><a href="roi-calculator.html">ROI calculator ↗</a><a href="case-studies.html">Case studies ↗</a></div>
+</section>
+<section class="section-wrap dashboard-workspace" data-dashboard>
+  <div class="dashboard-form-panel">
+    <div class="insight-panel-heading"><span>01 / CAMPAIGN INPUTS</span><h2>Your monthly activity</h2><p>Enter aggregate totals only. Nothing is sent from this page.</p></div>
+    <form class="insight-input-grid" id="dashboard-form">
+      <label class="insight-field"><span>Advertising spend (USD)</span><input inputmode="decimal" type="number" min="0" step="0.01" value="0" id="dash-spend" aria-label="Advertising spend in US dollars"></label>
+      <label class="insight-field"><span>Impressions</span><input inputmode="numeric" type="number" min="0" step="1" value="0" id="dash-impressions" aria-label="Campaign impressions"></label>
+      <label class="insight-field"><span>Clicks</span><input inputmode="numeric" type="number" min="0" step="1" value="0" id="dash-clicks" aria-label="Campaign clicks"></label>
+      <label class="insight-field"><span>Leads</span><input inputmode="numeric" type="number" min="0" step="1" value="0" id="dash-leads" aria-label="Campaign leads"></label>
+      <label class="insight-field"><span>Booked appointments</span><input inputmode="numeric" type="number" min="0" step="1" value="0" id="dash-appointments" aria-label="Booked appointments"></label>
+      <label class="insight-field"><span>Closed transactions</span><input inputmode="numeric" type="number" min="0" step="1" value="0" id="dash-closings" aria-label="Closed transactions"></label>
+      <label class="insight-field insight-field-wide"><span>Gross commission from these transactions (USD)</span><input inputmode="decimal" type="number" min="0" step="0.01" value="0" id="dash-commission" aria-label="Gross commission from these transactions in US dollars"></label>
+      <button class="button button-outline insight-reset" type="reset">Reset figures</button>
+    </form>
+  </div>
+  <div class="dashboard-results">
+    <div class="insight-panel-heading"><span>02 / PERFORMANCE SUMMARY</span><h2>Your campaign snapshot</h2><p>Calculated instantly from the figures above.</p></div>
+    <div class="dashboard-metrics" aria-live="polite">
+      <article class="dashboard-metric"><span>Click-through rate</span><strong data-dash-output="ctr">0.0%</strong></article>
+      <article class="dashboard-metric"><span>Average cost per click</span><strong data-dash-output="cpc">—</strong></article>
+      <article class="dashboard-metric"><span>Cost per lead</span><strong data-dash-output="cpl">—</strong></article>
+      <article class="dashboard-metric"><span>Lead to appointment</span><strong data-dash-output="appointmentRate">0.0%</strong></article>
+      <article class="dashboard-metric"><span>Lead to closing</span><strong data-dash-output="closingRate">0.0%</strong></article>
+      <article class="dashboard-metric"><span>Gross ad ROAS</span><strong data-dash-output="roas">—</strong></article>
+    </div>
+    <div class="funnel-panel">
+      <h3>Campaign funnel</h3><p>Each bar shows its share of the previous stage. Counts reflect your inputs.</p>
+      <div class="funnel-list" role="img" aria-label="Campaign funnel updates from user entered counts">
+        <div class="funnel-row"><div><span>Impressions</span><b data-funnel-count="impressions">0</b></div><span class="funnel-track"><i data-funnel-bar="impressions" style="width:100%"></i></span></div>
+        <div class="funnel-row"><div><span>Clicks</span><b data-funnel-count="clicks">0</b></div><span class="funnel-track"><i data-funnel-bar="clicks"></i></span></div>
+        <div class="funnel-row"><div><span>Leads</span><b data-funnel-count="leads">0</b></div><span class="funnel-track"><i data-funnel-bar="leads"></i></span></div>
+        <div class="funnel-row"><div><span>Appointments</span><b data-funnel-count="appointments">0</b></div><span class="funnel-track"><i data-funnel-bar="appointments"></i></span></div>
+        <div class="funnel-row"><div><span>Closed transactions</span><b data-funnel-count="closings">0</b></div><span class="funnel-track"><i data-funnel-bar="closings"></i></span></div>
+      </div>
+    </div>
+    <p class="insight-disclaimer">ROAS here uses gross commission divided by advertising spend. It does not subtract brokerage splits, service fees, software, or other costs. This dashboard does not predict results.</p>
+  </div>
+</section>
+<section class="section-wrap insight-privacy"><b>Your figures stay here:</b> Calculations run in this browser session only; values are not saved, submitted, or connected to an advertising account. Use aggregate numbers only and avoid personal or customer information.</section></main>
+<footer class="site-footer">
+  <div class="footer-assurance"><b>Your privacy and payment:</b> Payments are handled by Payoneer under its own terms and privacy practices. We do not ask you to send card or bank details to us. We will not call you; please contact us when you need support. <a href="privacy-payment.html">Read the full notice</a>.</div>
+  <a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span>Marketing<span class="brand-light">Solution</span></span></a><span>Marketing support for real estate professionals.</span>
+  <div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a href="insights.html">Insights</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a href="privacy-payment.html">Privacy &amp; payment</a></div><small>© <span id="year"></span> Marketing Solution</small>
+</footer>
+</body>
+</html>

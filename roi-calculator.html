@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Estimate an advertising scenario from your own real estate budget, lead cost, closing rate, and gross commission assumptions.">
+  <title>Real Estate Advertising ROI Calculator | Marketing Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=black-blue-1">
+  <link rel="stylesheet" href="theme.css?v=interactive-insights-20261203">
+  <script src="script.js" defer></script>
+  <script src="insights.js" defer></script>
+</head>
+<body class="insight-page">
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Marketing Solution home"><span class="brand-mark">M</span><span>Marketing<span class="brand-light">Solution</span></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a class="active" href="insights.html">Insights</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a class="nav-cta" href="index.html#contact">Let’s talk <span>↗</span></a>
+  </nav>
+</header>
+<main><section class="section-wrap page-hero insights-hero">
+  <div class="eyebrow"><span class="eyebrow-dot"></span> ADVERTISING SCENARIO PLANNER</div>
+  <h1>Explore the numbers<br><em>before you launch.</em></h1>
+  <p>Adjust the assumptions to see one possible advertising scenario for your real estate business.</p>
+  <div class="insight-page-nav"><a href="insights.html">← Insights</a><a href="dashboard.html">Performance dashboard ↗</a><a href="case-studies.html">Case studies ↗</a></div>
+</section>
+<section class="section-wrap roi-workspace" data-roi>
+  <div class="roi-input-panel">
+    <div class="insight-panel-heading"><span>01 / YOUR ASSUMPTIONS</span><h2>Set a monthly scenario</h2><p>These are estimates you provide, not guaranteed results.</p></div>
+    <form class="insight-input-grid" id="roi-form">
+      <label class="insight-field"><span>Advertising budget (USD)</span><input inputmode="decimal" type="number" min="0" step="1" id="roi-budget" placeholder="e.g. 1500" aria-label="Monthly advertising budget in US dollars" required></label>
+      <label class="insight-field"><span>Estimated cost per lead (USD)</span><input inputmode="decimal" type="number" min="0.01" step="0.01" id="roi-cpl" placeholder="e.g. 25" aria-label="Estimated cost per lead in US dollars" required></label>
+      <label class="insight-field"><span>Estimated lead to closing rate (%)</span><input inputmode="decimal" type="number" min="0" max="100" step="0.1" id="roi-rate" placeholder="e.g. 2" aria-label="Estimated lead to closing rate percent" required></label>
+      <label class="insight-field"><span>Average gross commission per closing (USD)</span><input inputmode="decimal" type="number" min="0" step="100" id="roi-commission" placeholder="e.g. 9000" aria-label="Average gross commission per closing in US dollars" required></label>
+      <button class="button button-outline insight-reset" type="reset">Clear assumptions</button>
+    </form>
+  </div>
+  <div class="roi-results">
+    <div class="insight-panel-heading"><span>02 / ESTIMATED SCENARIO</span><h2>Potential campaign view</h2><p data-roi-status aria-live="polite">Enter your assumptions to see an estimate.</p></div>
+    <div class="roi-metrics" aria-live="polite">
+      <article class="roi-metric"><span>Estimated leads</span><strong data-roi-output="leads">—</strong><small>Budget ÷ estimated lead cost</small></article>
+      <article class="roi-metric"><span>Estimated closings</span><strong data-roi-output="closings">—</strong><small>Estimated leads × assumed rate</small></article>
+      <article class="roi-metric"><span>Estimated gross commission</span><strong data-roi-output="gross">—</strong><small>Before splits and expenses</small></article>
+      <article class="roi-metric"><span>Estimated ad-only net</span><strong data-roi-output="net">—</strong><small>Gross commission − ad spend</small></article>
+      <article class="roi-metric roi-metric-featured"><span>Gross ad ROAS</span><strong data-roi-output="roas">—</strong><small>Gross commission ÷ ad spend</small></article>
+      <article class="roi-metric"><span>Estimated ad-only ROI</span><strong data-roi-output="roi">—</strong><small>After ad spend; before other costs</small></article>
+    </div>
+  </div>
+</section>
+<section class="section-wrap insight-disclaimer-box"><h2>What this estimate includes</h2><p>The calculator compares your assumed gross commission with advertising spend only. It excludes brokerage splits, taxes, marketing service fees, software, closing time, and other business expenses. Actual lead costs and conversion rates vary by market, campaign, and follow-up. This is not a promise of sales or income. Advertising spend is separate from Marketing Solution's monthly plan prices.</p></section>
+<section class="section-wrap insight-privacy"><b>Private by design:</b> Your assumptions are calculated in your browser only. Nothing is sent or saved. Do not enter names, contact details, or any other personal information.</section></main>
+<footer class="site-footer">
+  <div class="footer-assurance"><b>Your privacy and payment:</b> Payments are handled by Payoneer under its own terms and privacy practices. We do not ask you to send card or bank details to us. We will not call you; please contact us when you need support. <a href="privacy-payment.html">Read the full notice</a>.</div>
+  <a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span>Marketing<span class="brand-light">Solution</span></span></a><span>Marketing support for real estate professionals.</span>
+  <div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a href="insights.html">Insights</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a href="privacy-payment.html">Privacy &amp; payment</a></div><small>© <span id="year"></span> Marketing Solution</small>
+</footer>
+</body>
+</html>
