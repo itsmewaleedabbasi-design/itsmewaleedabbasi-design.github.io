@@ -31,37 +31,3 @@ body{background:var(--paper);color:#f4f7ff}
 .service-list-grid .service-tile.reveal-ready.is-visible{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0) scale(1)}
 .service-list-grid .service-tile.reveal-ready.is-visible:hover{transform:perspective(1000px) translateY(-7px) rotateX(1.5deg) rotateY(-1deg) scale(1.01)}
 @media(prefers-reduced-motion:reduce){.service-list-grid .service-tile,.service-list-grid .service-tile.reveal-ready{opacity:1;transform:none;transition:none}.service-list-grid .service-tile:hover,.service-list-grid .service-tile.reveal-ready.is-visible:hover{transform:none;box-shadow:none}}
-
-/* Trial agreement and client submission flow */
-.trial-agreement{margin:6px 0 15px;border-top:1px solid #273753;padding-top:15px;color:#c4d2e8}
-.trial-agreement summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 14px;border:1px solid #345071;border-radius:5px;background:#0c1728;color:#acd2ff;font-size:11px;font-weight:700}
-.trial-agreement summary::-webkit-details-marker{display:none}
-.trial-agreement summary:after{content:"＋";font-size:16px;color:#76b6ff;line-height:1}
-.trial-agreement[open] summary:after{content:"−"}
-.trial-agreement summary:hover{border-color:#589cff;background:#0e1c32}
-.agreement-copy{margin-top:12px;padding:18px;border:1px solid #293c59;border-radius:5px;background:#080f1c;color:#b8c7df;font-size:10px;line-height:1.75}
-.agreement-copy h3{font:750 14px/1.5 var(--heading);color:#edf5ff;margin:3px 0 12px}
-.agreement-copy h4,.trial-agreement-form h4{font:750 11px var(--heading);letter-spacing:.3px;color:#d8e8ff;margin:20px 0 7px}
-.agreement-copy p{margin:6px 0}
-.agreement-copy ol{padding-left:20px;margin:7px 0}
-.agreement-copy li{padding-left:3px;margin:3px 0}
-.agreement-copy a,.trial-form-note a{color:#87beff;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
-.trial-agreement-form{margin-top:15px;padding:17px;border:1px solid #293c59;border-radius:5px;background:#0b1422}
-.trial-agreement-form>h4:first-child{margin-top:0}
-.trial-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.trial-form-grid label{display:grid;gap:5px;color:#c3d0e4;font-size:10px;font-weight:600}
-.trial-form-grid input,.trial-form-grid textarea{width:100%;border:1px solid #30415d;border-radius:4px;padding:10px;background:#080f1c;color:#f4f7ff;font:400 12px var(--body)}
-.trial-form-grid input:focus,.trial-form-grid textarea:focus{outline:2px solid #418ce9;outline-offset:1px}
-.trial-form-grid input::placeholder,.trial-form-grid textarea::placeholder{color:#7486a1}
-.trial-form-wide{grid-column:1/-1}
-.trial-form-grid small{color:#96a8c3;font-size:9px;font-weight:400}
-.trial-consent{display:flex;align-items:flex-start;gap:9px;margin:11px 0;color:#bdc9dc;font-size:10px;line-height:1.6}
-.trial-consent input{margin:3px 0 0;accent-color:#4d9dff;flex:0 0 auto}
-.trial-form-note,.trial-agreement-status{color:#9eafc8;font-size:10px;line-height:1.65}
-.trial-agreement-form button{margin-top:8px;cursor:pointer}
-.trial-agreement-form button:disabled{opacity:.65;cursor:wait}
-.trial-agreement-status{min-height:15px;margin:10px 0 0;color:#ffbf9f}
-.trial-payment-panel{margin-top:14px;padding:14px;border:1px solid #3575c9;border-radius:5px;background:#0d1c31}
-.trial-payment-panel[hidden]{display:none}
-.trial-payment-panel p{margin:0 0 12px;color:#c4d5ee;font-size:11px}
-@media(max-width:650px){.agreement-copy{padding:14px;font-size:10px}.trial-agreement summary{font-size:10px}.trial-form-grid{grid-template-columns:1fr}.trial-form-wide{grid-column:auto}.trial-agreement-form{padding:14px}}
