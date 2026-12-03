@@ -79,3 +79,25 @@ body{background:var(--paper);color:#f4f7ff}
   .brand-footer{font-size:14px}
   .footer-links{gap:12px 17px;font-size:11px}
 }
+
+/* Refined Realtor-focused home experience */
+.home-page .hero{position:relative;isolation:isolate;padding-top:clamp(78px,9vw,124px);padding-bottom:clamp(70px,8vw,110px)}
+.home-page .hero-copy{position:relative;z-index:2;max-width:640px}
+.home-page .hero h1{font-size:clamp(52px,7.3vw,88px);line-height:1.02;letter-spacing:-.065em}
+.home-page .hero-text{max-width:560px;font-size:16px;line-height:1.85}
+.home-page .hero-art{overflow:hidden;border:1px solid #294773;border-radius:22px;background:radial-gradient(ellipse at 75% 25%,#1c55a540,transparent 50%),linear-gradient(145deg,#101c31,#0a1220);box-shadow:0 30px 90px #0008,0 0 60px #286de31c}
+.home-page .art-card{border-radius:16px;border-color:#365078;background:linear-gradient(145deg,#111d31ee,#0b1424f2);backdrop-filter:blur(10px)}
+.home-page .floating-tag{border:1px solid #314767;border-radius:12px;background:#0c1728ed;box-shadow:0 18px 48px #0007}
+.home-page .hero-actions .button-dark{background:linear-gradient(135deg,#2e7bff,#1857c4);border-color:#5b9bff;color:white;box-shadow:0 12px 32px #1768e43b}
+.home-page .hero-actions .button-dark:hover{transform:translateY(-2px);box-shadow:0 17px 38px #1768e45a}
+.home-page .trust-strip{border-top:1px solid #243653;border-bottom:1px solid #243653;background:linear-gradient(100deg,#0c1525,#0b1220 55%,#101b30)}
+.home-page .service-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.home-page .service-card:hover{transform:translateY(-5px);border-color:#438cf1;box-shadow:0 24px 54px #0007}
+.home-page .about-art{overflow:hidden;border:1px solid #263c5b;border-radius:20px;box-shadow:0 24px 68px #0006}
+.home-page .home-review-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.home-page .home-review-card:hover{transform:translateY(-4px);border-color:#438cf1;box-shadow:0 22px 52px #0007}
+.home-page .contact-section{background:radial-gradient(ellipse at 15% 10%,#1a4d963b,transparent 46%),#0c1525}
+.home-page :focus-visible{outline:2px solid #80b9ff;outline-offset:4px;border-radius:4px}
+@media(max-width:900px){.home-page .hero{padding-top:75px;padding-bottom:70px}.home-page .hero-art{border-radius:17px}}
+@media(max-width:650px){.home-page .hero h1{font-size:clamp(48px,13vw,66px);letter-spacing:-.06em}.home-page .hero-text{font-size:14px}.home-page .hero-art{min-height:315px}.home-page .hero-actions .button-dark{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.home-page .service-card,.home-page .home-review-card,.home-page .hero-actions .button-dark{transition:none}.home-page .service-card:hover,.home-page .home-review-card:hover,.home-page .hero-actions .button-dark:hover{transform:none}}
