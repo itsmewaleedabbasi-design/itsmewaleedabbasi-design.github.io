@@ -1,4 +1,4 @@
-User-agent: *
+# Public website pages are available for crawling.\nUser-agent: *
 Allow: /
 
 Sitemap: https://itsmewaleedabbasi-design.github.io/sitemap.xml
