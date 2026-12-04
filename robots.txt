@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://itsmewaleedabbasi-design.github.io/sitemap.xml
+Sitemap: https://waleedsmarketing.site/sitemap.xml
