@@ -8,5 +8,5 @@
     </linearGradient>
   </defs>
   <path d="m15 26 17 58c.7 2.3 3.2 2.6 4.4.6L56 53l19.6 31.6c1.2 2 3.7 1.7 4.4-.6L96 26" fill="none" stroke="url(#w-stroke)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="m88 26 8-8 8 0" fill="none" stroke="#edc46d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="99" cy="24" r="4" fill="#edc46d"/>
 </svg>
