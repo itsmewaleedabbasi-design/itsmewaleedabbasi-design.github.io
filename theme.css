@@ -226,3 +226,5 @@ body{background:var(--paper);color:#f4f7ff}
 .home-page .service-card.scroll-reveal.is-visible:hover,.home-page .insight-teaser-card.scroll-reveal.is-visible:hover{transform:translate3d(0,-5px,0) scale(1)}
 .home-page .home-review-card.scroll-reveal.is-visible:hover{transform:translate3d(0,-4px,0) scale(1)}
 @media(prefers-reduced-motion:reduce){.home-page .scroll-reveal,.home-page .scroll-reveal-from-left,.home-page .scroll-reveal-from-right,.home-page .scroll-reveal.is-visible,.home-page .service-card.scroll-reveal.is-visible:hover,.home-page .insight-teaser-card.scroll-reveal.is-visible:hover,.home-page .home-review-card.scroll-reveal.is-visible:hover{opacity:1;transform:none;transition:none;will-change:auto}}
+
+.footer-social-links{display:flex;gap:16px;flex-wrap:wrap;font-size:11px}.footer-social-links a{color:#9aabc5;text-decoration:none}.footer-social-links a:hover{color:#78b6ff}
