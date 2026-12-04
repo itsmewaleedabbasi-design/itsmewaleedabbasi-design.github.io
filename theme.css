@@ -60,7 +60,7 @@ body{background:var(--paper);color:#f4f7ff}
 .site-footer{padding-top:38px;padding-bottom:38px;gap:26px}
 .footer-assurance{padding:20px 23px;margin-bottom:29px;font-size:13px;line-height:1.8}
 .brand-footer{gap:10px}
-.brand-footer .brand-logo{width:168px;height:auto;flex-basis:168px}
+.brand-footer .brand-logo{width:128px;height:auto;flex-basis:128px}
 .site-footer>span,.site-footer>small{font-size:10px}
 .footer-links{gap:20px;font-size:11px;line-height:1.6}
 @media(max-width:900px){.home-reviews-heading{grid-template-columns:1fr;gap:13px}.home-reviews-heading>p{max-width:650px}.home-review-card{min-height:220px}}
