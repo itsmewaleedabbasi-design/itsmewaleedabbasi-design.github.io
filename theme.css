@@ -1,8 +1,8 @@
 :root{--ink:#070b14;--green:#246bff;--sage:#14264a;--cream:#0b1221;--paper:#080d18;--muted:#a6b2c8;--line:#202d45;--gold:#55a7ff;--orange:#5085ff;--blue:#55a7ff;color-scheme:dark}
 body{background:var(--paper);color:#f4f7ff}
 .site-header{background:rgba(8,13,24,.94);border-color:var(--line);backdrop-filter:blur(14px)}
-.brand-mark,.nav-cta,.button-dark{background:#101a2d;color:#f7faff;border:1px solid #283b5e}
-.brand-mark{color:#65aaff}.brand-light{color:#8fa5c8}.nav-links>a:not(.nav-cta){color:#bac6dc}.nav-links>a.active,.nav-links>a:hover,.text-link span{color:#69adff}
+.nav-cta,.button-dark{background:#101a2d;color:#f7faff;border:1px solid #283b5e}
+.brand-light{color:#8fa5c8}.nav-links>a:not(.nav-cta){color:#bac6dc}.nav-links>a.active,.nav-links>a:hover,.text-link span{color:#69adff}
 .eyebrow{color:#78b4ff}.eyebrow-dot{background:#4b9bff}.hero h1 em,.section-heading h2 em,.approach-intro h2 em,.about-copy h2 em,.contact-inner h2 em,.profile-hero h1 em,.expertise-layout h2 em,.profile-cta h2 em,.pricing-hero h1 em{color:#67aaff}
 .hero-text,.section-heading>p,.about-copy>p,.profile-hero-copy .hero-text{color:#b1bfd6}
 .hero-art,.about-art,.profile-portrait{background:#101b31}.art-orbit{border-color:#6ba7ff24}.art-sun{background:#142c52}.art-card,.floating-tag,.service-card,.pricing-card,.experience-card{background:#0e1728;border-color:#233451;color:#f3f6fd;box-shadow:0 22px 60px #0005}
@@ -60,7 +60,7 @@ body{background:var(--paper);color:#f4f7ff}
 .site-footer{padding-top:38px;padding-bottom:38px;gap:26px}
 .footer-assurance{padding:20px 23px;margin-bottom:29px;font-size:13px;line-height:1.8}
 .brand-footer{font-size:15px;gap:12px}
-.brand-footer .brand-mark{width:36px;height:36px;font-size:18px}
+.brand-footer .brand-logo{width:36px;height:36px;flex-basis:36px}
 .site-footer>span,.site-footer>small{font-size:10px}
 .footer-links{gap:20px;font-size:11px;line-height:1.6}
 @media(max-width:900px){.home-reviews-heading{grid-template-columns:1fr;gap:13px}.home-reviews-heading>p{max-width:650px}.home-review-card{min-height:220px}}
