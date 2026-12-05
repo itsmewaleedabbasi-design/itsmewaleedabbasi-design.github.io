@@ -13,10 +13,8 @@ if (toggle && nav) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-// Show the December Basic/Ultra offer once when a visitor first opens the site
-// in a tab. Dismissal persists across page navigation in that tab.
-if (!sessionStorage.getItem('decemberOfferSeen')) {
-  sessionStorage.setItem('decemberOfferSeen', '1');
+// Show the December Basic/Ultra offer until the visitor dismisses it.
+if (!localStorage.getItem('decemberOfferDismissed')) {
   const offerOverlay = document.createElement('div');
   offerOverlay.className = 'offer-modal-overlay';
   offerOverlay.innerHTML = `
@@ -30,10 +28,12 @@ if (!sessionStorage.getItem('decemberOfferSeen')) {
   document.body.append(offerOverlay);
   document.body.classList.add('offer-modal-open');
   const closeOffer = () => {
+    localStorage.setItem('decemberOfferDismissed', '1');
     offerOverlay.remove();
     document.body.classList.remove('offer-modal-open');
   };
   offerOverlay.querySelector('.offer-modal-close').addEventListener('click', closeOffer);
+  offerOverlay.querySelector('.offer-modal-cta').addEventListener('click', closeOffer);
   offerOverlay.addEventListener('click', (event) => {
     if (event.target === offerOverlay) closeOffer();
   });
