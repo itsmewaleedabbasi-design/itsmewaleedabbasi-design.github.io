@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=logo-20261205">
-  <link rel="stylesheet" href="theme.css?v=december-offer-close-20261205-2">
+  <link rel="stylesheet" href="theme.css?v=december-offer-close-20261205-3">
   <script src="script.js?v=december-offer-20261205-3" defer></script>
   <style>
     #market-analysis{padding:94px 25px 86px}
@@ -290,14 +290,13 @@
   </main>
   <dialog class="offer-modal-overlay" open aria-labelledby="offer-modal-title" aria-describedby="offer-modal-copy">
     <section class="offer-modal">
-      <a class="offer-modal-close" href="#offer-dismissed" aria-label="Close offer">&times;</a>
+      <a class="offer-modal-close" href="#offer-dismissed" aria-label="Close offer" onclick="event.preventDefault(); this.closest('.offer-modal-overlay').removeAttribute('open');">&times;</a>
       <span class="offer-modal-kicker">December offer</span>
       <h2 id="offer-modal-title">Get Basic or Ultra.<br><em>Pay again in February.</em></h2>
       <p id="offer-modal-copy">Buy a Basic or Ultra plan in December. Your next payment is due in February, with no January plan payment. Trial is excluded.</p>
       <a class="offer-modal-cta" href="pricing.html">View plans <span aria-hidden="true">↗</span></a>
     </section>
   </dialog>
-  <span id="offer-dismissed" aria-hidden="true"></span>
   <footer class="site-footer"><div class="footer-assurance"><b>Your privacy and payment:</b> Payments are handled by Payoneer under its own terms and privacy practices. We do not ask you to send card or bank details to us. We will not call you; please contact us when you need support. <a href="privacy-payment.html">Read the full notice</a>.</div><a class="brand brand-footer" href="index.html" aria-label="Waleed's Marketing Solutions home"><img class="brand-logo" src="waleed-abbasi-logo-transparent.png" alt="Waleed Abbasi — Marketing Solutions"></a><span>Marketing support for real estate professionals.</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a><a href="waleed.html">About Waleed</a><a href="automation-demo.html">Lead workflow demo</a><a href="privacy-payment.html">Privacy & payment</a></div><div class="footer-social-links" aria-label="Social profiles"><a href="https://www.instagram.com/waleedsmarketing/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/waleedabbasimarketingsolution" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><small>© <span id="year"></span> Waleed's Marketing Solutions</small></footer>
 </body>
 </html>
