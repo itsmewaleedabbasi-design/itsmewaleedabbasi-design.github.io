@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=logo-20261205">
-  <link rel="stylesheet" href="theme.css?v=december-offer-20261205">
+  <link rel="stylesheet" href="theme.css?v=december-offer-close-20261205">
   <script src="script.js?v=december-offer-20261205-3" defer></script>
   <style>
     #market-analysis{padding:94px 25px 86px}
@@ -290,7 +290,7 @@
   </main>
   <dialog class="offer-modal-overlay" open aria-labelledby="offer-modal-title" aria-describedby="offer-modal-copy">
     <section class="offer-modal">
-      <form method="dialog"><button class="offer-modal-close" type="submit" aria-label="Close offer">&times;</button></form>
+      <button class="offer-modal-close" type="button" aria-label="Close offer" onclick="this.closest('dialog').removeAttribute('open')">&times;</button>
       <span class="offer-modal-kicker">December offer</span>
       <h2 id="offer-modal-title">Get Basic or Ultra.<br><em>Pay again in February.</em></h2>
       <p id="offer-modal-copy">Buy a Basic or Ultra plan in December. Your next payment is due in February, with no January plan payment. Trial is excluded.</p>
