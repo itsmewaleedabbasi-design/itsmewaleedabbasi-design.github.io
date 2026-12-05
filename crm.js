@@ -1,302 +1,248 @@
-(() => {
-  const app = document.querySelector('[data-crm-app]');
-  if (!app) return;
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  const STORAGE_KEY = 'wms_realtor_crm_preview_v1';
-  const dayKey = (offset = 0) => {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() + offset);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  };
-  const prettyDate = (value, options = { month: 'short', day: 'numeric' }) => {
-    if (!value) return 'Not set';
-    const d = new Date(`${value}T12:00:00`);
-    if (Number.isNaN(d.getTime())) return value;
-    return new Intl.DateTimeFormat('en-US', options).format(d);
-  };
-  const dayName = (value) => new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(new Date(`${value}T12:00:00`));
-  const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() || '').join('');
-  const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(value) || 0);
-  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  const seed = () => ({
-    leads: [
-      { id: 'l1', name: 'Jordan Lee', type: 'Buyer', email: 'jordan@example.com', stage: 'Showing', interest: '3-bed · Eastside', budget: 650000, followUp: dayKey(0), source: 'Referral' },
-      { id: 'l2', name: 'Morgan Ellis', type: 'Seller', email: 'morgan@example.com', stage: 'Contacted', interest: 'Home valuation', budget: 425000, followUp: dayKey(0), source: 'Website' },
-      { id: 'l3', name: 'Taylor Brooks', type: 'Buyer', email: 'taylor@example.com', stage: 'New', interest: 'Condo · Downtown', budget: 875000, followUp: dayKey(1), source: 'Open house' },
-      { id: 'l4', name: 'Riley Morgan', type: 'Investor', email: 'riley@example.com', stage: 'Offer', interest: 'Duplex · Northside', budget: 385000, followUp: dayKey(0), source: 'Referral' },
-      { id: 'l5', name: 'Cameron Diaz', type: 'Buyer', email: 'cameron@example.com', stage: 'Contacted', interest: 'Townhome · West End', budget: 520000, followUp: dayKey(2), source: 'Social' },
-      { id: 'l6', name: 'Avery Patel', type: 'Seller', email: 'avery@example.com', stage: 'Showing', interest: 'Listing consultation', budget: 740000, followUp: dayKey(1), source: 'Website' },
-      { id: 'l7', name: 'Jamie Carter', type: 'Buyer', email: 'jamie@example.com', stage: 'New', interest: 'Starter home · South', budget: 295000, followUp: dayKey(3), source: 'Referral' },
-      { id: 'l8', name: 'Casey Nguyen', type: 'Buyer', email: 'casey@example.com', stage: 'Contacted', interest: 'Single-family · Lakeside', budget: 610000, followUp: dayKey(2), source: 'Portal' }
-    ],
-    events: [
-      { id: 'e1', title: 'Showing · 18 Willow Lane', contact: 'Jordan Lee', date: dayKey(0), time: '10:30', type: 'Showing' },
-      { id: 'e2', title: 'Seller consultation', contact: 'Avery Patel', date: dayKey(0), time: '13:00', type: 'Consultation' },
-      { id: 'e3', title: 'Offer review call', contact: 'Riley Morgan', date: dayKey(1), time: '09:15', type: 'Follow-up' },
-      { id: 'e4', title: 'Neighborhood tour', contact: 'Taylor Brooks', date: dayKey(2), time: '11:00', type: 'Showing' },
-      { id: 'e5', title: 'Listing walkthrough', contact: 'Morgan Ellis', date: dayKey(3), time: '15:30', type: 'Showing' },
-      { id: 'e6', title: 'Monthly pipeline review', contact: 'Team workspace', date: dayKey(4), time: '16:00', type: 'Team' }
-    ],
-    tasks: [
-      { id: 't1', title: 'Send disclosure packet', contact: 'Riley Morgan', due: 'Today · 9:30 AM', priority: 'High', done: false },
-      { id: 't2', title: 'Confirm showing details', contact: 'Jordan Lee', due: 'Today · 10:00 AM', priority: 'High', done: false },
-      { id: 't3', title: 'Share comparable sales', contact: 'Avery Patel', due: 'Today · 2:00 PM', priority: 'Normal', done: false },
-      { id: 't4', title: 'Follow up on lender pre-approval', contact: 'Taylor Brooks', due: 'Tomorrow · 11:00 AM', priority: 'Normal', done: false },
-      { id: 't5', title: 'Prepare buyer consultation notes', contact: 'Cameron Diaz', due: 'Tomorrow · 1:30 PM', priority: 'Normal', done: false },
-      { id: 't6', title: 'Send listing checklist', contact: 'Morgan Ellis', due: 'Fri · 9:00 AM', priority: 'Low', done: false },
-      { id: 't7', title: 'Review inspection timeline', contact: 'Riley Morgan', due: 'Yesterday', priority: 'Low', done: true }
-    ],
-    accounts: [
-      { id: 'u1', name: 'Morgan Ellis', email: 'morgan@example.com', path: 'Direct onboarding', status: 'Free · Active', billing: 'No charge', approver: 'Waleed' },
-      { id: 'u2', name: 'Riley Morgan', email: 'riley@example.com', path: 'Direct onboarding', status: 'Free · Active', billing: 'No charge', approver: 'Waleed' },
-      { id: 'u3', name: 'Taylor Brooks', email: 'taylor@example.com', path: 'Self-serve purchase', status: 'Paid · Active', billing: '$200 / month', approver: 'Checkout' },
-      { id: 'u4', name: 'Avery Patel', email: 'avery@example.com', path: 'Self-serve purchase', status: 'Paid · Active', billing: '$200 / month', approver: 'Checkout' }
-    ],
-    activity: [
-      { id: 'a1', initials: 'AJ', text: '<b>Alex Jordan</b> scheduled a showing with <b>Jordan Lee</b>.', when: 'Today · 9:18 AM' },
-      { id: 'a2', initials: 'MK', text: '<b>Monica King</b> added a note to <b>Riley Morgan</b>’s offer.', when: 'Today · 8:42 AM' },
-      { id: 'a3', initials: 'AJ', text: '<b>Alex Jordan</b> moved <b>Avery Patel</b> to Showing.', when: 'Yesterday · 4:35 PM' },
-      { id: 'a4', initials: 'MK', text: '<b>Monica King</b> added <b>Taylor Brooks</b> from the open house.', when: 'Yesterday · 2:10 PM' },
-      { id: 'a5', initials: 'AJ', text: '<b>Alex Jordan</b> completed an inspection follow-up.', when: 'Yesterday · 11:04 AM' }
-    ]
+const config = window.CRM_SUPABASE_CONFIG || {};
+const authPanel = document.querySelector("[data-auth-panel]");
+const adminPanel = document.querySelector("[data-admin-panel]");
+const realtorPanel = document.querySelector("[data-realtor-panel]");
+const authMessage = document.querySelector("[data-auth-message]");
+const setupNote = document.querySelector("[data-setup-note]");
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const esc = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const dateLabel = (value) => value ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: value.includes("T") ? "short" : undefined }).format(new Date(value)) : "No date";
+let supabase;
+let activeAccountId = null;
+let realtimeChannel = null;
+
+const show = (panel) => {
+  authPanel.hidden = panel !== authPanel;
+  adminPanel.hidden = panel !== adminPanel;
+  realtorPanel.hidden = panel !== realtorPanel;
+};
+const setMessage = (target, message, error = false) => {
+  target.textContent = message;
+  target.classList.toggle("is-error", error);
+};
+const resolveLoginEmail = (value) => {
+  const login = String(value || "").trim();
+  if (login.includes("@")) return login.toLowerCase();
+  if (config.ownerUsername && config.ownerEmail && login.toLowerCase() === config.ownerUsername.toLowerCase()) return config.ownerEmail.toLowerCase();
+  return "";
+};
+const invokeAdmin = async (body) => {
+  const { data, error } = await supabase.functions.invoke("admin-crm", { body });
+  if (error) {
+    let detail = error.message;
+    try { detail = (await error.context.json()).error || detail; } catch {}
+    throw new Error(detail);
+  }
+  if (data?.error) throw new Error(data.error);
+  return data;
+};
+const renderAccounts = (accounts = []) => {
+  const list = $("[data-account-list]");
+  if (!accounts.length) {
+    list.innerHTML = '<p class="portal-empty">No Realtors have been invited yet.</p>';
+    return;
+  }
+  list.innerHTML = accounts.map((account) => `
+    <article class="portal-account-row">
+      <div><strong>${esc(account.realtor_name)}</strong><small>${esc(account.realtor_email)}</small></div>
+      <span class="portal-status ${account.access_status === "active" ? "is-active" : ""}">${esc(account.access_status)}</span>
+      <small>${esc(account.access_type)} access</small>
+    </article>`).join("");
+};
+const loadAccounts = async () => {
+  const list = $("[data-account-list]");
+  list.innerHTML = '<p class="portal-empty">Loading accounts…</p>';
+  try { renderAccounts((await invokeAdmin({ action: "list_accounts" })).accounts || []); }
+  catch (error) { list.innerHTML = `<p class="portal-empty is-error">${esc(error.message)}</p>`; }
+};
+const renderLeads = (leads = []) => {
+  $("[data-lead-total]").textContent = String(leads.length);
+  const stages = ["New","Contacted","Showing","Offer","Under contract","Closed"];
+  $("[data-leads-list]").innerHTML = leads.length ? leads.map((lead) => `
+    <article class="portal-record">
+      <div class="portal-record-main"><strong>${esc(lead.name)}</strong><small>${esc(lead.email || lead.lead_type || "Lead")}</small></div>
+      <label class="portal-stage-label"><span class="visually-hidden">Lead stage</span><select data-lead-stage="${esc(lead.id)}">${stages.map((stage) => `<option ${lead.stage === stage ? "selected" : ""}>${stage}</option>`).join("")}</select></label>
+    </article>`).join("") : '<p class="portal-empty">No leads yet. Add your first lead above.</p>';
+};
+const renderEvents = (events = []) => {
+  $("[data-event-total]").textContent = String(events.length);
+  $("[data-events-list]").innerHTML = events.length ? events.map((event) => `
+    <article class="portal-record"><div class="portal-record-main"><strong>${esc(event.title)}</strong><small>${esc(event.contact_name || event.event_type)} · ${esc(dateLabel(event.starts_at))}</small></div></article>`).join("") : '<p class="portal-empty">Your upcoming appointments will appear here.</p>';
+};
+const renderTasks = (tasks = []) => {
+  const open = tasks.filter((task) => !task.is_complete);
+  $("[data-task-total]").textContent = String(open.length);
+  $("[data-tasks-list]").innerHTML = tasks.length ? tasks.map((task) => `
+    <article class="portal-record ${task.is_complete ? "is-complete" : ""}"><label class="portal-task-check"><input type="checkbox" data-task-done="${esc(task.id)}" ${task.is_complete ? "checked" : ""}><span></span></label><div class="portal-record-main"><strong>${esc(task.title)}</strong><small>${esc(dateLabel(task.due_at))}</small></div></article>`).join("") : '<p class="portal-empty">Add follow-ups so the next step stays clear.</p>';
+};
+const loadWorkspace = async () => {
+  const [leadsResult, eventsResult, tasksResult] = await Promise.all([
+    supabase.from("crm_leads").select("id,name,email,lead_type,stage").eq("account_id", activeAccountId).order("updated_at", { ascending: false }),
+    supabase.from("crm_events").select("id,title,event_type,contact_name,starts_at").eq("account_id", activeAccountId).gte("starts_at", new Date(Date.now() - 86400000).toISOString()).order("starts_at"),
+    supabase.from("crm_tasks").select("id,title,due_at,is_complete").eq("account_id", activeAccountId).order("is_complete").order("due_at"),
+  ]);
+  const error = leadsResult.error || eventsResult.error || tasksResult.error;
+  if (error) throw error;
+  renderLeads(leadsResult.data || []);
+  renderEvents(eventsResult.data || []);
+  renderTasks(tasksResult.data || []);
+};
+const showWorkspace = async (user, role) => {
+  if (role === "admin") {
+    show(adminPanel);
+    await loadAccounts();
+    return;
+  }
+  if (role !== "realtor") throw new Error("This account does not have CRM access.");
+  const { data: account, error } = await supabase.from("crm_accounts")
+    .select("id,realtor_name,access_status").eq("realtor_user_id", user.id).maybeSingle();
+  if (error) throw error;
+  if (!account || account.access_status !== "active") throw new Error("This Realtor account is not active. Contact Waleed for access.");
+  activeAccountId = account.id;
+  $("[data-realtor-heading]").textContent = `Welcome, ${account.realtor_name}.`;
+  show(realtorPanel);
+  await loadWorkspace();
+  realtimeChannel = supabase.channel(`realtor-${account.id}`)
+    .on("postgres_changes", { event: "*", schema: "public", table: "crm_leads", filter: `account_id=eq.${account.id}` }, loadWorkspace)
+    .on("postgres_changes", { event: "*", schema: "public", table: "crm_events", filter: `account_id=eq.${account.id}` }, loadWorkspace)
+    .on("postgres_changes", { event: "*", schema: "public", table: "crm_tasks", filter: `account_id=eq.${account.id}` }, loadWorkspace)
+    .subscribe();
+};
+const restoreSession = async (session) => {
+  if (!session) { show(authPanel); return; }
+  const { data: profile, error } = await supabase.from("crm_profiles").select("role,full_name").eq("user_id", session.user.id).maybeSingle();
+  if (error || !profile) throw error || new Error("CRM profile was not found. Contact the administrator.");
+  await showWorkspace(session.user, profile.role);
+};
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+if (!config.url || !config.anonKey) {
+  show(authPanel);
+  setupNote.hidden = false;
+  document.querySelectorAll('[data-login-form] input, [data-login-form] button, [data-reset-password]').forEach((control) => { control.disabled = true; });
+} else {
+  supabase = createClient(config.url, config.anonKey);
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) setMessage(authMessage, error.message, true);
+    else if (location.hash.includes("type=recovery") && data.session) {
+      show(authPanel);
+      $("[data-login-form]").hidden = true;
+      $("[data-recovery-form]").hidden = false;
+      setMessage(authMessage, "Choose a new password for your account.");
+    } else restoreSession(data.session).catch((problem) => setMessage(authMessage, problem.message, true));
   });
-
-  let state;
-  try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    state = stored && Array.isArray(stored.leads) && Array.isArray(stored.events) && Array.isArray(stored.tasks) && Array.isArray(stored.activity) && Array.isArray(stored.accounts) ? stored : seed();
-  } catch { state = seed(); }
-
-  const titleByView = {
-    overview: ['Good to see you, Alex.', 'Here’s the latest across your real estate business.'],
-    leads: ['Your leads', 'Every new conversation, with a clear next step.'],
-    calendar: ['Your calendar', 'Showings, consultations, and reminders in one weekly view.'],
-    tasks: ['Follow-up tasks', 'Make the next action easy to find and finish.'],
-    properties: ['Property opportunities', 'Keep the homes connected to active conversations close at hand.'],
-    activity: ['Team activity', 'A shared timeline for lead updates and follow-up work.'],
-    admin: ['Realtor access', 'Approve free access for the Realtors you onboard. Self-serve buyers use the $200/month plan.']
-  };
-  const save = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { showToast('This browser could not save the preview changes.'); }
-  };
-  const stageDot = (stage) => ({ New: 'crm-dot-new', Contacted: 'crm-dot-contacted', Showing: 'crm-dot-showing', Offer: 'crm-dot-offer' })[stage] || 'crm-dot-new';
-  const stageOptions = (selected) => ['New', 'Contacted', 'Showing', 'Offer'].map((stage) => `<option${stage === selected ? ' selected' : ''}>${stage}</option>`).join('');
-
-  function addActivity(text) {
-    state.activity.unshift({ id: `a${Date.now()}`, initials: 'AJ', text, when: `Just now · ${new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date())}` });
-    state.activity = state.activity.slice(0, 14);
-  }
-  function showToast(message) {
-    const toast = document.querySelector('[data-toast]');
-    toast.textContent = message;
-    toast.classList.add('is-visible');
-    window.clearTimeout(showToast.timer);
-    showToast.timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
-  }
-  function leadRow(lead, compact = false) {
-    const cols = compact
-      ? `<td><div class="crm-lead-person"><span class="crm-lead-avatar">${escapeHtml(initials(lead.name))}</span><span><b>${escapeHtml(lead.name)}</b><small>${escapeHtml(lead.type)} · ${escapeHtml(lead.source || 'Website')}</small></span></div></td><td><select class="crm-stage-select" aria-label="Stage for ${escapeHtml(lead.name)}" data-lead-stage="${escapeHtml(lead.id)}">${stageOptions(lead.stage)}</select></td><td>${escapeHtml(lead.interest || 'Not set')}</td><td class="crm-lead-value">${money(lead.budget)}</td><td>${escapeHtml(prettyDate(lead.followUp))}</td>`
-      : `<td><div class="crm-lead-person"><span class="crm-lead-avatar">${escapeHtml(initials(lead.name))}</span><span><b>${escapeHtml(lead.name)}</b><small>${escapeHtml(lead.email || lead.type)}</small></span></div></td><td>${escapeHtml(lead.type)}</td><td><select class="crm-stage-select" aria-label="Stage for ${escapeHtml(lead.name)}" data-lead-stage="${escapeHtml(lead.id)}">${stageOptions(lead.stage)}</select></td><td>${escapeHtml(lead.interest || 'Not set')}</td><td class="crm-lead-value">${money(lead.budget)}</td><td>${escapeHtml(prettyDate(lead.followUp))}</td>`;
-    return `<tr>${cols}</tr>`;
-  }
-  function eventBlock(event, compact = false) {
-    return compact
-      ? `<article class="crm-event"><time>${escapeHtml(event.time)}</time><i class="crm-event-line"></i><div class="crm-event-copy"><b>${escapeHtml(event.title)}</b><small>${escapeHtml(event.contact)} · ${escapeHtml(event.type)}</small><span class="crm-event-badge">${escapeHtml(event.type)}</span></div></article>`
-      : `<article class="crm-calendar-event"><time>${escapeHtml(event.time)}</time><i></i><span><b>${escapeHtml(event.title)}</b><small>${escapeHtml(event.contact)} · ${escapeHtml(event.type)}</small></span><span class="crm-calendar-tag">${escapeHtml(event.type)}</span></article>`;
-  }
-  function taskRow(task) {
-    return `<label class="crm-task ${task.done ? 'is-done' : ''}"><input type="checkbox" data-task-check="${escapeHtml(task.id)}"${task.done ? ' checked' : ''}><span class="crm-task-copy"><b>${escapeHtml(task.title)}</b><small>${escapeHtml(task.contact)} · ${escapeHtml(task.due)}</small></span><span class="crm-priority ${task.priority === 'Low' ? 'crm-priority-low' : ''}">${escapeHtml(task.priority)}</span></label>`;
-  }
-  function activityItem(item) {
-    return `<article class="crm-activity-item"><span class="crm-activity-avatar">${escapeHtml(item.initials)}</span><div><p>${item.text}</p><small>${escapeHtml(item.when)}</small></div></article>`;
-  }
-  function renderAccounts() {
-    const free = state.accounts.filter((account) => account.path === 'Direct onboarding');
-    const paid = state.accounts.filter((account) => account.path === 'Self-serve purchase');
-    document.querySelector('[data-admin-free-count]').textContent = `${free.length} approved account${free.length === 1 ? '' : 's'}`;
-    document.querySelector('[data-admin-paid-count]').textContent = `${paid.length} active subscription${paid.length === 1 ? '' : 's'}`;
-    document.querySelector('[data-access-table]').innerHTML = state.accounts.length ? state.accounts.map((account) => {
-      const isPaid = account.path === 'Self-serve purchase';
-      return `<tr><td><div class="crm-lead-person"><span class="crm-lead-avatar">${escapeHtml(initials(account.name))}</span><span><b>${escapeHtml(account.name)}</b><small>${escapeHtml(account.email)}</small></span></div></td><td class="crm-access-route">${escapeHtml(account.path)}<small>${isPaid ? 'Customer purchased online' : 'Approved and onboarded by you'}</small></td><td><span class="crm-access-status ${isPaid ? 'crm-access-status-paid' : ''}">${escapeHtml(account.status)}</span></td><td class="crm-lead-value">${escapeHtml(account.billing)}</td><td class="crm-source">${escapeHtml(account.approver)}${isPaid ? '' : ' · Super Admin'}</td></tr>`;
-    }).join('') : '<tr><td colspan="5" class="crm-empty">No preview accounts yet.</td></tr>';
-  }
-
-  function render() {
-    const activeLeads = state.leads.filter((lead) => lead.stage !== 'Closed');
-    const pipelineStages = ['New', 'Contacted', 'Showing', 'Offer'];
-    const totalBudget = activeLeads.reduce((sum, lead) => sum + (Number(lead.budget) || 0), 0);
-    const openTasks = state.tasks.filter((task) => !task.done);
-    document.querySelector('[data-lead-count]').textContent = String(activeLeads.length);
-    document.querySelector('[data-task-count]').textContent = String(openTasks.length);
-    document.querySelector('[data-metric-leads]').textContent = String(activeLeads.length);
-    document.querySelector('[data-metric-followups]').textContent = String(state.tasks.filter((task) => !task.done && task.due.startsWith('Today')).length).padStart(2, '0');
-    document.querySelector('[data-metric-showings]').textContent = String(state.events.filter((event) => event.type === 'Showing' && event.date >= dayKey(0) && event.date <= dayKey(6)).length).padStart(2, '0');
-    document.querySelector('[data-metric-value]').textContent = totalBudget >= 1000000 ? `$${(totalBudget / 1000000).toFixed(2)}M` : money(totalBudget);
-    document.querySelector('[data-pipeline-summary]').innerHTML = pipelineStages.map((stage) => `<div class="crm-pipeline-stage"><span><i class="crm-stage-dot ${stageDot(stage)}"></i>${stage}</span><strong>${state.leads.filter((lead) => lead.stage === stage).length}</strong></div>`).join('');
-
-    const latestLeads = [...state.leads].sort((a, b) => (a.followUp || '').localeCompare(b.followUp || '')).slice(0, 5);
-    document.querySelector('[data-overview-leads]').innerHTML = latestLeads.length ? latestLeads.map((lead) => leadRow(lead, true)).join('') : '<tr><td colspan="5" class="crm-empty">Add a lead to start your pipeline.</td></tr>';
-    const todayEvents = state.events.filter((event) => event.date === dayKey(0)).sort((a, b) => a.time.localeCompare(b.time));
-    document.querySelector('[data-overview-agenda]').innerHTML = `<div class="crm-agenda-day">${escapeHtml(prettyDate(dayKey(0), { month: 'long', day: 'numeric', year: 'numeric' }))}</div>${todayEvents.length ? todayEvents.map((event) => eventBlock(event, true)).join('') : '<p class="crm-event-empty">Nothing scheduled today. Add an event to plan your next step.</p>'}`;
-    document.querySelector('[data-overview-tasks]').innerHTML = state.tasks.filter((task) => !task.done).slice(0, 4).map(taskRow).join('') || '<p class="crm-empty">You’re all caught up.</p>';
-    document.querySelector('[data-overview-activity]').innerHTML = state.activity.slice(0, 4).map(activityItem).join('') || '<p class="crm-empty">Your recent updates will appear here.</p>';
-    document.querySelector('[data-leads-table]').innerHTML = state.leads.length ? state.leads.map((lead) => leadRow(lead, false)).join('') : '<tr><td colspan="6" class="crm-empty">No leads yet. Add one to start your pipeline.</td></tr>';
-
-    const days = Array.from({ length: 7 }, (_, index) => dayKey(index));
-    document.querySelector('[data-week-label]').textContent = `${prettyDate(days[0])} – ${prettyDate(days[6], { month: 'short', day: 'numeric', year: 'numeric' })}`;
-    document.querySelector('[data-calendar-list]').innerHTML = days.map((date) => {
-      const events = state.events.filter((event) => event.date === date).sort((a, b) => a.time.localeCompare(b.time));
-      return `<div class="crm-calendar-date"><div class="crm-date-box"><span>${escapeHtml(dayName(date).slice(0, 3))}</span><b>${new Date(`${date}T12:00:00`).getDate()}</b></div><div class="crm-calendar-events">${events.length ? events.map((event) => eventBlock(event)).join('') : '<div class="crm-event-empty">No events scheduled</div>'}</div></div>`;
-    }).join('');
-
-    const taskGroups = [
-      ['To do', state.tasks.filter((task) => !task.done && task.due.startsWith('Today'))],
-      ['Upcoming', state.tasks.filter((task) => !task.done && !task.due.startsWith('Today'))],
-      ['Completed', state.tasks.filter((task) => task.done)]
-    ];
-    document.querySelector('[data-taskboard]').innerHTML = taskGroups.map(([title, tasks]) => `<section class="crm-task-column"><h3>${title}<span>${tasks.length}</span></h3>${tasks.length ? tasks.map((task) => `<article class="crm-task-card"><b>${escapeHtml(task.title)}</b><small>${escapeHtml(task.contact)} · ${escapeHtml(task.due)}</small>${task.done ? '<button type="button" data-task-undo="' + escapeHtml(task.id) + '">Reopen task</button>' : '<button type="button" data-task-done="' + escapeHtml(task.id) + '">Mark complete</button>'}</article>`).join('') : '<p class="crm-event-empty">No tasks in this list.</p>'}</section>`).join('');
-    document.querySelector('[data-activity-list]').innerHTML = state.activity.map(activityItem).join('') || '<p class="crm-empty">Your team updates will appear here.</p>';
-    const properties = [
-      { icon: '⌂', state: 'Active · Showing', address: '18 Willow Lane', place: 'Eastside · 3 bed · 2 bath', price: 650000, lead: 'Jordan Lee' },
-      { icon: '⌂', state: 'Offer submitted', address: '64 Cedar Street', place: 'Northside · Duplex · 2,180 sqft', price: 385000, lead: 'Riley Morgan' },
-      { icon: '⌂', state: 'Seller consultation', address: '221 Parkview Drive', place: 'West End · 4 bed · 3 bath', price: 740000, lead: 'Avery Patel' }
-    ];
-    document.querySelector('[data-property-grid]').innerHTML = properties.map((property) => `<article class="crm-property-card"><div class="crm-property-art"><span>${escapeHtml(property.state)}</span>${property.icon}</div><div class="crm-property-body"><h3>${escapeHtml(property.address)}</h3><p>${escapeHtml(property.place)}</p><div class="crm-property-facts"><span><b>${money(property.price)}</b></span><span>Lead · ${escapeHtml(property.lead)}</span></div></div></article>`).join('');
-    renderAccounts();
-    const searchValue = (document.querySelector('[data-lead-search]')?.value || '').trim().toLowerCase();
-    const filtered = state.leads.filter((lead) => [lead.name, lead.type, lead.email, lead.stage, lead.interest, lead.source].join(' ').toLowerCase().includes(searchValue));
-    document.querySelector('[data-leads-table]').innerHTML = filtered.length ? filtered.map((lead) => leadRow(lead, false)).join('') : '<tr><td colspan="6" class="crm-empty">No leads match this search.</td></tr>';
-    save();
-  }
-
-  function setView(view) {
-    const selected = titleByView[view] ? view : 'overview';
-    document.querySelectorAll('[data-view]').forEach((panel) => panel.classList.toggle('is-active', panel.dataset.view === selected));
-    document.querySelectorAll('[data-view-button]').forEach((button) => {
-      if (button.dataset.viewButton === selected) button.setAttribute('aria-current', 'page');
-      else button.removeAttribute('aria-current');
-    });
-    document.querySelector('[data-page-title]').textContent = titleByView[selected][0];
-    document.querySelector('[data-page-subtitle]').textContent = titleByView[selected][1];
-    document.querySelector('[data-current-section]').textContent = selected.toUpperCase();
-    if (selected === 'leads') document.querySelector('[data-lead-search]').focus({ preventScroll: true });
-  }
-  function openModal(selector) {
-    const modal = document.querySelector(selector);
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    const field = modal.querySelector('input:not([type="hidden"]),select');
-    if (field) field.focus();
-  }
-  function closeModal(modal) {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-  }
-
-  const todayText = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date());
-  document.querySelector('[data-today]').textContent = todayText;
-  document.querySelectorAll('[data-view-button]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.viewButton)));
-  document.querySelectorAll('[data-jump-view]').forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); setView(link.dataset.jumpView); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-  document.querySelectorAll('[data-open-lead]').forEach((button) => button.addEventListener('click', () => openModal('[data-lead-modal]')));
-  document.querySelectorAll('[data-open-event]').forEach((button) => button.addEventListener('click', () => {
-    const dateInput = document.querySelector('[data-event-form] [name="date"]');
-    dateInput.value = dayKey(0);
-    openModal('[data-event-modal]');
+  supabase.auth.onAuthStateChange((eventName, session) => {
+    if (eventName === "PASSWORD_RECOVERY" && session) {
+      show(authPanel);
+      $("[data-login-form]").hidden = true;
+      $("[data-recovery-form]").hidden = false;
+      setMessage(authMessage, "Choose a new password for your account.");
+      return;
+    }
+    if (!session) {
+      activeAccountId = null;
+      $("[data-login-form]").hidden = false;
+      $("[data-recovery-form]").hidden = true;
+      show(authPanel);
+      setMessage(authMessage, "");
+    }
+  });
+  $("[data-recovery-form]").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (form.get("password") !== form.get("confirm")) return setMessage(authMessage, "The passwords do not match.", true);
+    const { error } = await supabase.auth.updateUser({ password: form.get("password") });
+    if (error) return setMessage(authMessage, error.message, true);
+    const { data } = await supabase.auth.getSession();
+    setMessage(authMessage, "Password updated.");
+    try { await restoreSession(data.session); }
+    catch (problem) { setMessage(authMessage, problem.message, true); }
+  });
+  $("[data-login-form]").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setMessage(authMessage, "Signing in…");
+    const email = resolveLoginEmail(form.get("email"));
+    if (!email) return setMessage(authMessage, "Use the owner username or an invited Realtor email address.", true);
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password: form.get("password") });
+    if (error) return setMessage(authMessage, error.message, true);
+    try { await restoreSession(data.session); }
+    catch (problem) { await supabase.auth.signOut(); setMessage(authMessage, problem.message, true); }
+  });
+  $("[data-reset-password]").addEventListener("click", async () => {
+    const email = resolveLoginEmail($("[data-login-form] [name=email]").value);
+    if (!email) return setMessage(authMessage, "Enter your username or invited account email first.", true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.href });
+    setMessage(authMessage, error ? error.message : "If an account exists, a password reset email has been sent.", Boolean(error));
+  });
+  $$("[data-signout]").forEach((button) => button.addEventListener("click", async () => {
+    if (realtimeChannel) await supabase.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+    await supabase.auth.signOut();
   }));
-  document.querySelector('[data-open-free-access]').addEventListener('click', () => openModal('[data-free-access-modal]'));
-  document.querySelectorAll('[data-close-modal]').forEach((button) => button.addEventListener('click', () => closeModal(button.closest('.crm-modal-backdrop'))));
-  document.querySelectorAll('.crm-modal-backdrop').forEach((backdrop) => backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closeModal(backdrop); }));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') document.querySelectorAll('.crm-modal-backdrop.is-open').forEach(closeModal); });
-
-  document.querySelector('[data-lead-form]').addEventListener('submit', (event) => {
+  $("[data-create-realtor]").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const lead = { id: `l${Date.now()}`, name: String(values.get('name')).trim(), type: String(values.get('type')), email: String(values.get('email')).trim(), stage: String(values.get('stage')), interest: String(values.get('interest')).trim() || 'Not set', budget: Number(values.get('budget')) || 0, followUp: String(values.get('followUp')) || '', source: 'Added in preview' };
-    if (!lead.name) return;
-    state.leads.unshift(lead);
-    addActivity(`<b>Alex Jordan</b> added a new ${escapeHtml(lead.type.toLowerCase())} lead, <b>${escapeHtml(lead.name)}</b>.`);
-    render();
-    setView('leads');
-    closeModal(document.querySelector('[data-lead-modal]'));
-    form.reset();
-    showToast(`${lead.name} added to your preview.`);
+    const form = new FormData(event.currentTarget);
+    const message = $("[data-invite-message]");
+    const button = $('button[type="submit"]', event.currentTarget);
+    button.disabled = true;
+    setMessage(message, "Creating isolated account and sending invitation…");
+    try {
+      const result = await invokeAdmin({ action: "create_realtor", name: form.get("name"), email: form.get("email") });
+      event.currentTarget.reset();
+      setMessage(message, `Invitation sent to ${result.email}.`);
+      await loadAccounts();
+    } catch (problem) { setMessage(message, problem.message, true); }
+    finally { button.disabled = false; }
   });
-  document.querySelector('[data-event-form]').addEventListener('submit', (event) => {
+  $("[data-add-lead]").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const item = { id: `e${Date.now()}`, title: String(values.get('title')).trim(), contact: String(values.get('contact')).trim() || 'Team workspace', date: String(values.get('date')), time: String(values.get('time')), type: String(values.get('type')) };
-    if (!item.title || !item.date || !item.time) return;
-    state.events.push(item);
-    addActivity(`<b>Alex Jordan</b> added <b>${escapeHtml(item.title)}</b> to the calendar.`);
-    render();
-    setView('calendar');
-    closeModal(document.querySelector('[data-event-modal]'));
-    form.reset();
-    showToast('Calendar event added to your preview.');
+    const form = new FormData(event.currentTarget);
+    const { error } = await supabase.from("crm_leads").insert({
+      account_id: activeAccountId, name: form.get("name"), email: form.get("email") || null, lead_type: form.get("lead_type")
+    });
+    if (error) return setMessage($("[data-leads-list]"), error.message, true);
+    event.currentTarget.reset();
+    await loadWorkspace();
   });
-  document.querySelector('[data-free-access-form]').addEventListener('submit', (event) => {
+  $("[data-add-event]").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const name = String(values.get('name')).trim();
-    const email = String(values.get('email')).trim();
-    if (!name || !email) return;
-    state.accounts.unshift({ id: `u${Date.now()}`, name, email, path: 'Direct onboarding', status: 'Free · Active', billing: 'No charge', approver: 'Waleed' });
-    addActivity(`<b>Waleed</b> approved free CRM access for <b>${escapeHtml(name)}</b>.`);
-    render();
-    setView('admin');
-    closeModal(document.querySelector('[data-free-access-modal]'));
-    form.reset();
-    showToast(`${name} is approved in this preview.`);
+    const form = new FormData(event.currentTarget);
+    const { error } = await supabase.from("crm_events").insert({
+      account_id: activeAccountId, title: form.get("title"), contact_name: form.get("contact_name") || null,
+      starts_at: new Date(form.get("starts_at")).toISOString()
+    });
+    if (error) return setMessage($("[data-events-list]"), error.message, true);
+    event.currentTarget.reset();
+    await loadWorkspace();
   });
-
-  app.addEventListener('change', (event) => {
-    const stageSelect = event.target.closest('[data-lead-stage]');
-    if (stageSelect) {
-      const lead = state.leads.find((item) => item.id === stageSelect.dataset.leadStage);
-      if (!lead || lead.stage === stageSelect.value) return;
-      const previous = lead.stage;
-      lead.stage = stageSelect.value;
-      addActivity(`<b>Alex Jordan</b> moved <b>${escapeHtml(lead.name)}</b> from ${escapeHtml(previous)} to ${escapeHtml(lead.stage)}.`);
-      render();
-      showToast(`${lead.name} moved to ${lead.stage}.`);
-      return;
-    }
-    const taskCheck = event.target.closest('[data-task-check]');
-    if (taskCheck) {
-      const task = state.tasks.find((item) => item.id === taskCheck.dataset.taskCheck);
-      if (!task) return;
-      task.done = taskCheck.checked;
-      addActivity(`<b>Alex Jordan</b> ${task.done ? 'completed' : 'reopened'} <b>${escapeHtml(task.title)}</b>.`);
-      render();
-      return;
-    }
+  $("[data-add-task]").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const due = form.get("due_at");
+    const { error } = await supabase.from("crm_tasks").insert({
+      account_id: activeAccountId, title: form.get("title"), due_at: due ? new Date(due).toISOString() : null
+    });
+    if (error) return setMessage($("[data-tasks-list]"), error.message, true);
+    event.currentTarget.reset();
+    await loadWorkspace();
   });
-  app.addEventListener('click', (event) => {
-    const doneButton = event.target.closest('[data-task-done],[data-task-undo]');
-    if (doneButton) {
-      const id = doneButton.dataset.taskDone || doneButton.dataset.taskUndo;
-      const task = state.tasks.find((item) => item.id === id);
-      if (!task) return;
-      task.done = !task.done;
-      addActivity(`<b>Alex Jordan</b> ${task.done ? 'completed' : 'reopened'} <b>${escapeHtml(task.title)}</b>.`);
-      render();
-    }
+  $("[data-leads-list]").addEventListener("change", async (event) => {
+    const select = event.target.closest("[data-lead-stage]");
+    if (!select) return;
+    const { error } = await supabase.from("crm_leads").update({ stage: select.value, updated_at: new Date().toISOString() })
+      .eq("id", select.dataset.leadStage).eq("account_id", activeAccountId);
+    if (error) setMessage($("[data-leads-list]"), error.message, true);
   });
-  document.querySelector('[data-lead-search]').addEventListener('input', () => {
-    const value = document.querySelector('[data-lead-search]').value.trim().toLowerCase();
-    const filtered = state.leads.filter((lead) => [lead.name, lead.type, lead.email, lead.stage, lead.interest, lead.source].join(' ').toLowerCase().includes(value));
-    document.querySelector('[data-leads-table]').innerHTML = filtered.length ? filtered.map((lead) => leadRow(lead, false)).join('') : '<tr><td colspan="6" class="crm-empty">No leads match this search.</td></tr>';
+  $("[data-tasks-list]").addEventListener("change", async (event) => {
+    const checkbox = event.target.closest("[data-task-done]");
+    if (!checkbox) return;
+    const { error } = await supabase.from("crm_tasks").update({ is_complete: checkbox.checked })
+      .eq("id", checkbox.dataset.taskDone).eq("account_id", activeAccountId);
+    if (error) setMessage($("[data-tasks-list]"), error.message, true);
+    else await loadWorkspace();
   });
-  document.querySelector('[data-task-reset]').addEventListener('click', () => {
-    state.tasks.forEach((task) => { if (task.id !== 't7') task.done = false; });
-    render();
-    showToast('Demo tasks restored.');
-  });
-  document.querySelector('[data-properties-note]').addEventListener('click', () => showToast('Property sync will be part of the connected product version.'));
-
-  render();
-})();
+}

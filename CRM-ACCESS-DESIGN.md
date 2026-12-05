@@ -1,20 +1,23 @@
-# Realtor CRM access model
+# Realtor CRM security and access model
 
-## Two ways to join
+## CRM experience
 
-- **Direct onboarding — free:** Waleed, as Super Admin, approves and onboards the Realtor. The account receives the free entitlement without a checkout or subscription.
-- **Self-serve — $200 USD/month:** A Realtor creates an account, completes the recurring checkout, and receives paid access only after a verified payment event.
+The previous browser-only demo page and fictional records have been removed. The replacement portal contains an owner-only account directory and a Realtor workspace for leads, appointments, and follow-up tasks.
 
-## Access control required before launch
+## Account separation
 
-The current GitHub Pages website is static. The page in `crm.html` is an interactive preview that stores fictional sample data in the visitor's browser; the Access Control screen is a visual flow only. It does not send invitations, create accounts, collect payments, or enforce permissions.
+- Waleed's owner account has the `admin` role in the backend profile table. The admin username alias is public client configuration; the password is never shipped in site files. Admin access is enforced by the server-side role check.
+- Only the server-side `admin-crm` function may create invited Realtors or their account records. It verifies the signed-in caller's backend profile role before using the service key.
+- Each Realtor owns one CRM account. Every lead, calendar event, and task is attached to that account.
+- Postgres Row Level Security permits each Realtor to read and change rows only inside their own active account. The admin directory exposes account identity and access status only; it does not expose a Realtor's private leads.
+- Realtime subscriptions filter to the signed-in Realtor's account, and database policies remain the actual security boundary.
 
-Production must use server-controlled identity and entitlements. Each account needs an explicit access source (`admin_grant` or `self_serve_subscription`), subscription status, and audit record of the granting Super Admin. The server must reject access unless the user is either approved by the Super Admin or has an active paid subscription. Client-side UI checks alone are not an access-control boundary.
+## Current setup blocker
 
-Before storing Realtor or lead data, add authenticated multi-tenant storage, row-level access policies, verified payment webhooks, account recovery, audit history, backups, and a privacy notice that covers customer data. Calendar integrations should use explicit OAuth scopes and account-level consent.
+The website is currently hosted as static GitHub Pages. The CRM frontend and backend code are prepared, but there is no Supabase project connected yet. The login stays disabled until project URL/key, database migration, Edge Function, email invitations, and the initial admin role are configured. Follow `CRM-SETUP.md`.
 
-## Payment setup
+The password previously sent in chat must be changed before it is used anywhere. Set the admin account's password directly through the provider's secure account setup or password reset flow. Never put a password or service-role key in `crm-config.js` or the public repository.
 
-The self-serve plan is set to **$200 USD per month** for the product preview. The current Get started button opens the CRM preview; no payment link or checkout is connected. The payment provider, seller account, recurring product, refund/cancellation terms, and verified payment webhook still need to be selected and configured before purchase can work.
+## Billing
 
-The backend provider and production architecture still need to be selected and provisioned.
+The prior $200/month idea is not wired into checkout. Payoneer was explicitly removed from the CRM flow. Only manually invited free Realtor accounts can be enabled by the current backend design. Paid self-serve access must remain disabled until a recurring payment provider and server-verified webhook are implemented.

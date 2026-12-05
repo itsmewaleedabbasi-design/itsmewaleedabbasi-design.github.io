@@ -1,25 +1,28 @@
-# Marketing Solution Portfolio
+# Waleed's Marketing Solutions website
 
-A responsive, static portfolio website for GitHub Pages.
+A static marketing website with a private Realtor CRM portal. GitHub Pages hosts the public site; Supabase provides CRM authentication, isolated tenant data, server-side Realtor invitations, and real-time updates.
 
-## Pages
-- `index.html` — Marketing Solution home page and service overview
-- `pricing.html` — Three service plan options
-- `waleed.html` — Waleed Amjad Abbasi's separate professional profile
-- `pricing.html` — Basic and Ultra service plans
-- `crm.html` — Interactive Realtor CRM preview with local-only demo data
-- `crm.css` — CRM preview workspace layout
-- `crm.js` — CRM preview interactions and browser-local sample state
-- `CRM-ACCESS-DESIGN.md` — Free invite-only and $200/month self-serve access model
-- `styles.css` — Shared responsive styling
-- `script.js` — Mobile navigation and current footer year
+## Main files
 
-## Preview locally
-Open `index.html` in a browser. No build step or package installation is needed.
+- `index.html` — marketing home page
+- `crm.html` — private sign-in, owner account portal, and Realtor workspace
+- `crm.js`, `crm.css` — CRM portal interactions and styling
+- `crm-config.js` — public Supabase URL and publishable/anon key only
+- `supabase/migrations/202612060001_crm_isolation.sql` — tables, tenant policies, profile trigger, and Realtime publication
+- `supabase/functions/admin-crm/index.ts` — admin-checked Realtor invitations and account directory
+- `CRM-SETUP.md` — backend setup and owner bootstrap steps
+- `styles.css`, `theme.css`, `script.js` — shared website styling and navigation
 
-## Publish with GitHub Pages
-The included GitHub Actions workflow deploys the site when changes reach `main`. In the repository, open **Settings → Pages** and select **GitHub Actions** under **Build and deployment**. The public site will appear at `https://itsmewaleedabbasi-design.github.io/marketingsoulation/` after the first successful deployment.
+## CRM status
 
-Before sharing publicly, replace the contact placeholder in `index.html` with your preferred email, WhatsApp, or LinkedIn details. Add your real headshot and confirmed business contact links when ready.
+The old browser-only sample CRM has been removed. The replacement is a real authenticated portal, but it cannot accept logins until a Supabase project is provisioned and configured. Do not publish this portal as ready for customer use until the setup steps and tenant-isolation checks are complete.
 
+Public account registration is intentionally disabled. The owner creates Realtor accounts from the private admin area; invitees receive their own account and private data space. Self-serve payment/checkout is not connected.
 
+## Local preview
+
+Open `index.html` to view the website. To use CRM after backend setup, serve these static files over HTTP and configure `crm-config.js` as described in `CRM-SETUP.md`.
+
+## GitHub Pages
+
+The included GitHub Actions workflow deploys the static site when changes reach `main`. The CRM database and Edge Function must be deployed separately to Supabase.
