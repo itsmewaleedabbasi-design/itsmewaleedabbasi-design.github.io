@@ -225,7 +225,9 @@ if (!config.url || !config.anonKey) {
   $("[data-reset-password]").addEventListener("click", async () => {
     const email = resolveLoginEmail($("[data-login-form] [name=email]").value);
     if (!email) return setMessage(authMessage, "Enter your username or invited account email first.", true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.href });
+    const redirectUrl = new URL(location.href);
+    redirectUrl.hash = "";
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl.toString() });
     setMessage(authMessage, error ? error.message : "If an account exists, a password reset email has been sent.", Boolean(error));
   });
   $$("[data-signout]").forEach((button) => button.addEventListener("click", async () => {
