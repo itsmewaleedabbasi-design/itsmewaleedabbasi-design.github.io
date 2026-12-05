@@ -15,6 +15,7 @@ let activeAccountId = null;
 let realtimeChannel = null;
 let adminChannel = null;
 let presenceTimer = null;
+let recoveryInProgress = location.hash.includes("type=recovery");
 
 const show = (panel) => {
   authPanel.hidden = panel !== authPanel;
@@ -148,6 +149,9 @@ const showWorkspace = async (user, role) => {
     .subscribe();
 };
 const restoreSession = async (session) => {
+  // A recovery link also creates a session. Keep it on the password form
+  // instead of letting the normal owner/Realtor auto-login replace that form.
+  if (recoveryInProgress) return;
   if (!session) { show(authPanel); return; }
   const { data: profile, error } = await supabase.from("crm_profiles").select("role,full_name").eq("user_id", session.user.id).maybeSingle();
   if (error || !profile) throw error || new Error("CRM profile was not found. Contact the administrator.");
@@ -161,21 +165,22 @@ if (!config.url || !config.anonKey) {
   document.querySelectorAll('[data-login-form] input, [data-login-form] button, [data-signup-form] input, [data-signup-form] button, [data-reset-password]').forEach((control) => { control.disabled = true; });
 } else {
   supabase = createClient(config.url, config.anonKey);
+  const showRecoveryForm = () => {
+    recoveryInProgress = true;
+    show(authPanel);
+    $("[data-login-form]").hidden = true;
+    $("[data-signup-form]").hidden = true;
+    $("[data-recovery-form]").hidden = false;
+    setMessage(authMessage, "Choose a new password for your account.");
+  };
   supabase.auth.getSession().then(({ data, error }) => {
     if (error) setMessage(authMessage, error.message, true);
-    else if (location.hash.includes("type=recovery") && data.session) {
-      show(authPanel);
-      $("[data-login-form]").hidden = true;
-      $("[data-recovery-form]").hidden = false;
-      setMessage(authMessage, "Choose a new password for your account.");
-    } else restoreSession(data.session).catch((problem) => setMessage(authMessage, problem.message, true));
+    else if (recoveryInProgress && data.session) showRecoveryForm();
+    else restoreSession(data.session).catch((problem) => setMessage(authMessage, problem.message, true));
   });
   supabase.auth.onAuthStateChange((eventName, session) => {
     if (eventName === "PASSWORD_RECOVERY" && session) {
-      show(authPanel);
-      $("[data-login-form]").hidden = true;
-      $("[data-recovery-form]").hidden = false;
-      setMessage(authMessage, "Choose a new password for your account.");
+      showRecoveryForm();
       return;
     }
     if (!session) {
@@ -199,6 +204,8 @@ if (!config.url || !config.anonKey) {
     if (form.get("password") !== form.get("confirm")) return setMessage(authMessage, "The passwords do not match.", true);
     const { error } = await supabase.auth.updateUser({ password: form.get("password") });
     if (error) return setMessage(authMessage, error.message, true);
+    recoveryInProgress = false;
+    history.replaceState(null, "", `${location.pathname}${location.search}`);
     const { data } = await supabase.auth.getSession();
     setMessage(authMessage, "Password updated.");
     try { await restoreSession(data.session); }
