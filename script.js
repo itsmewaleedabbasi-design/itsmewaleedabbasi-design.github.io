@@ -13,36 +13,6 @@ if (toggle && nav) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-// Show the December Basic/Ultra offer until the visitor dismisses it.
-if (!localStorage.getItem('decemberOfferDismissed')) {
-  const offerOverlay = document.createElement('div');
-  offerOverlay.className = 'offer-modal-overlay';
-  offerOverlay.innerHTML = `
-    <section class="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title" aria-describedby="offer-modal-copy">
-      <button class="offer-modal-close" type="button" aria-label="Close offer">&times;</button>
-      <span class="offer-modal-kicker">December offer</span>
-      <h2 id="offer-modal-title">Get Basic or Ultra.<br><em>Pay again in February.</em></h2>
-      <p id="offer-modal-copy">Buy a Basic or Ultra plan in December. Your next payment is due in February, with no January plan payment. Trial is excluded.</p>
-      <a class="offer-modal-cta" href="pricing.html">View plans <span aria-hidden="true">↗</span></a>
-    </section>`;
-  document.body.append(offerOverlay);
-  document.body.classList.add('offer-modal-open');
-  const closeOffer = () => {
-    localStorage.setItem('decemberOfferDismissed', '1');
-    offerOverlay.remove();
-    document.body.classList.remove('offer-modal-open');
-  };
-  offerOverlay.querySelector('.offer-modal-close').addEventListener('click', closeOffer);
-  offerOverlay.querySelector('.offer-modal-cta').addEventListener('click', closeOffer);
-  offerOverlay.addEventListener('click', (event) => {
-    if (event.target === offerOverlay) closeOffer();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && document.body.classList.contains('offer-modal-open')) closeOffer();
-  });
-}
-
-
 const serviceTiles = document.querySelectorAll('.service-list-grid .service-tile');
 if (serviceTiles.length && 'IntersectionObserver' in window) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
