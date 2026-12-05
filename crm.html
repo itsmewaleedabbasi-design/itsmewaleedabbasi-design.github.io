@@ -12,10 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=logo-20261205">
   <link rel="stylesheet" href="theme.css?v=crm-portal-20261206">
-  <link rel="stylesheet" href="crm.css?v=secure-portal-20261206">
+  <link rel="stylesheet" href="crm.css?v=admin-monitoring-20261206">
   <link rel="icon" href="waleed-abbasi-favicon.png" type="image/png" sizes="512x512">
-  <script src="crm-config.js?v=crm-backend-20261206"></script>
-  <script type="module" src="crm.js"></script>
+  <script src="crm-config.js"></script>
+  <script type="module" src="crm.js?v=admin-monitoring-20261206"></script>
 </head>
 <body class="crm-page">
 <header class="site-header">
@@ -26,7 +26,7 @@
   <section class="portal-auth" data-auth-panel>
     <div class="portal-welcome"><div class="portal-mark">W<span>·</span></div><p class="portal-kicker">WALEED'S MARKETING SOLUTIONS</p><h1>Real work.<br><em>One private workspace.</em></h1><p>Leads, follow-ups, showings, and tasks stay inside your own Realtor account.</p><div class="portal-proof"><span>●</span> Private account · live updates · invite-only access</div></div>
     <div class="portal-card">
-      <div class="portal-card-head"><span class="portal-eyebrow">REALTOR CRM</span><h2>Welcome back.</h2><p>Sign in with your admin username or the email address on your Realtor invitation.</p></div>
+      <div class="portal-card-head"><span class="portal-eyebrow">REALTOR CRM</span><h2>Welcome back.</h2><p>Sign in with your owner username or Realtor email.</p></div>
       <form data-login-form class="portal-form">
         <label>Username or email<input name="email" type="text" autocomplete="username" required placeholder="Your CRM username or email"></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Your password"></label>
@@ -34,17 +34,21 @@
         <button class="portal-link" type="button" data-reset-password>Forgot password?</button>
       </form>
       <form data-recovery-form class="portal-form" hidden><label>New password<input name="password" type="password" autocomplete="new-password" required minlength="12" placeholder="Choose a new password"></label><label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required minlength="12" placeholder="Confirm new password"></label><button class="portal-button" type="submit">Update password <span>↗</span></button></form>
+      <form data-signup-form class="portal-form" hidden><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Create password<input name="password" type="password" autocomplete="new-password" required minlength="12" placeholder="At least 12 characters"></label><button class="portal-button" type="submit">Request CRM access <span>↗</span></button></form>
       <p class="portal-message" data-auth-message role="status" aria-live="polite"></p>
       <div class="portal-setup-note" data-setup-note hidden>Private CRM sign-in is not available until its secure database is connected. Your credentials are not being sent anywhere.</div>
-      <p class="portal-invite-note">Accounts are created by Waleed. Contact him to request access.</p>
+      <p class="portal-invite-note"><span data-invite-copy>Accounts are created by Waleed. Request access and he will review it in the owner portal.</span> <button class="portal-link" type="button" data-show-signup>Request access</button><button class="portal-link" type="button" data-show-login hidden>Back to sign in</button></p>
     </div>
   </section>
 
   <section class="crm-dashboard" data-admin-panel hidden>
-    <header class="portal-dashboard-head"><div><span class="portal-eyebrow">OWNER PORTAL · PRIVATE</span><h1>Realtor accounts</h1><p>Create an isolated CRM account and send the Realtor an invitation.</p></div><button class="portal-secondary" type="button" data-signout>Sign out</button></header>
+    <header class="portal-dashboard-head"><div><span class="portal-eyebrow">OWNER PORTAL · PRIVATE</span><h1>CRM command center</h1><p>Review signups, access, live presence, and team activity from one place.</p></div><button class="portal-secondary" type="button" data-signout>Sign out</button></header>
+    <div class="portal-metrics portal-admin-metrics"><article><span>Pending access</span><strong data-pending-total>0</strong></article><article><span>Realtors online</span><strong data-online-total>0</strong></article><article><span>Total CRM leads</span><strong data-admin-lead-total>0</strong></article><article><span>Upcoming appointments</span><strong data-admin-event-total>0</strong></article></div>
     <div class="portal-admin-grid">
-      <section class="portal-card portal-admin-create"><div class="portal-card-head"><span class="portal-eyebrow">DIRECT ONBOARDING</span><h2>Invite a Realtor</h2><p>Free access · one private account per Realtor.</p></div><form class="portal-form" data-create-realtor><label>Realtor name<input name="name" required maxlength="100" placeholder="Full name"></label><label>Realtor email<input name="email" type="email" required placeholder="realtor@example.com"></label><button class="portal-button" type="submit">Create account & send invite <span>↗</span></button></form><p class="portal-message" data-invite-message role="status"></p></section>
-      <section class="portal-card portal-admin-list"><div class="portal-card-head"><span class="portal-eyebrow">ACCOUNT DIRECTORY</span><h2>Onboarded Realtors</h2><p>Manage account access. Realtor lead data is not displayed in the admin directory.</p></div><div class="portal-account-list" data-account-list></div></section>
+      <section class="portal-card portal-admin-create"><div class="portal-card-head"><span class="portal-eyebrow">DIRECT ONBOARDING</span><h2>Invite a Realtor</h2><p>Free owner-onboarded access · private Realtor workspace.</p></div><form class="portal-form" data-create-realtor><label>Realtor name<input name="name" required maxlength="100" placeholder="Full name"></label><label>Realtor email<input name="email" type="email" required placeholder="realtor@example.com"></label><button class="portal-button" type="submit">Create account & send invite <span>↗</span></button></form><p class="portal-message" data-invite-message role="status"></p></section>
+      <section class="portal-card portal-admin-list"><div class="portal-card-head"><span class="portal-eyebrow">SIGNUPS & ACCESS</span><h2>Realtor accounts</h2><p>Approve self-signups, see active Realtors, and manage account access.</p></div><div class="portal-account-list" data-account-list></div></section>
+      <section class="portal-card portal-admin-activity"><div class="portal-card-head"><span class="portal-eyebrow">TEAM ACTIVITY</span><h2>Recent CRM work</h2><p>Recent lead, appointment, and task changes across your accounts.</p></div><div class="portal-data-list" data-admin-activity></div></section>
+      <section class="portal-card portal-admin-workspace" data-admin-workspace hidden><div class="portal-card-head"><span class="portal-eyebrow">OWNER VIEW</span><h2 data-admin-workspace-title>Realtor workspace</h2><p>Private records for the Realtor account you selected.</p></div><div class="portal-admin-workspace-columns"><div><h3>Leads</h3><div class="portal-data-list" data-admin-leads></div></div><div><h3>Appointments</h3><div class="portal-data-list" data-admin-events></div></div><div><h3>Tasks</h3><div class="portal-data-list" data-admin-tasks></div></div></div></section>
     </div>
   </section>
 
