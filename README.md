@@ -7,6 +7,10 @@ A responsive, static portfolio website for GitHub Pages.
 - `pricing.html` — Three service plan options
 - `waleed.html` — Waleed Amjad Abbasi's separate professional profile
 - `pricing.html` — Basic and Ultra service plans
+- `crm.html` — Interactive Realtor CRM preview with local-only demo data
+- `crm.css` — CRM preview workspace layout
+- `crm.js` — CRM preview interactions and browser-local sample state
+- `CRM-ACCESS-DESIGN.md` — Free invite-only and $200/month self-serve access model
 - `styles.css` — Shared responsive styling
 - `script.js` — Mobile navigation and current footer year
 
