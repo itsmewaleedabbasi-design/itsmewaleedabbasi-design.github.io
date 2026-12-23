@@ -128,6 +128,38 @@
     @media(max-width:440px){.wm-flow .wm-flow-stage{min-height:340px}.wm-flow .wm-task{padding:10px;width:40%;min-height:66px}.wm-flow .wm-task b{font-size:13px}.wm-flow .wm-core{width:78px;height:78px}.wm-flow .wm-core b{font-size:21px}.wm-flow .wm-core small{font-size:7px}}
     @media(prefers-reduced-motion:reduce){.wm-flow .wm-orbit:after{animation:none}.wm-flow .wm-task{transition:none}}
   </style>
+  <style>
+    .wm-flow.wm-flow-hero{padding-top:clamp(48px,7vw,100px);padding-bottom:clamp(48px,7vw,96px)}
+    .wm-flow-hero .wm-flow-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px)}
+    .wm-flow-hero .wm-flow-copy h1{font-size:clamp(43px,5.5vw,78px);line-height:1.02;letter-spacing:-.065em;margin:18px 0 22px;color:#f4f8ff}
+    .wm-flow-hero .wm-flow-copy h1 em{color:#70b0ff;font-style:normal}
+    .wm-flow-hero .wm-flow-copy p{font-size:clamp(15px,1.35vw,18px);line-height:1.7;max-width:510px}
+    .wm-flow-hero .wm-flow-stat{background:transparent;border:0;border-left:2px solid #438bff;border-radius:0;padding:0 0 0 15px;margin:23px 0}
+    .wm-flow-hero .wm-flow-stat strong{font-size:clamp(25px,3vw,39px)}
+    .wm-flow-hero .wm-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin-top:23px}
+    .wm-flow-hero .wm-hero-cta{background:#287cdb;border:1px solid #5daaff;color:#fff}
+    .wm-flow-hero .wm-flow-stage{min-height:480px;background:radial-gradient(ellipse at 50% 50%,#17395888 0%,transparent 67%);border:0;box-shadow:none;border-radius:0}
+    .wm-flow-hero .wm-flow-stage:before{opacity:.22;mask-image:radial-gradient(ellipse at center,#000,transparent 70%)}
+    .wm-flow-hero .wm-orbit{width:91%;height:51%;transform:translate(-50%,-45%) rotateX(64deg) rotateZ(-12deg);border:1px solid #4581bb80;box-shadow:0 0 22px #398aff22,inset 0 0 20px #478eff22}
+    .wm-flow-hero .wm-orbit:before{inset:14%;border-color:#67a4ff60}
+    .wm-flow-hero .wm-orbit:after{inset:28%;background:none;border:1px solid #67a4ff50;animation:none}
+    .wm-flow-hero .wm-orbit-signal{position:absolute;inset:0;border-radius:50%;animation:wm-orbit-spin 8s linear infinite}
+    .wm-flow-hero .wm-orbit-signal:after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#bde4ff;box-shadow:0 0 9px 4px #5aaaffaa,0 0 22px #4e9cff}
+    .wm-flow-hero .wm-core{width:150px;height:150px;z-index:1;background:radial-gradient(circle at 30% 20%,#315577,#142c45 65%,#102037);border-color:#477eaf;box-shadow:0 0 0 9px #477eaf25,0 0 0 10px #477eaf55,0 0 40px #328bff33}
+    .wm-flow-hero .wm-core b{font-size:19px;line-height:1.2;letter-spacing:-.04em}
+    .wm-flow-hero .wm-core small{font-weight:700;color:#9bc4f2}
+    .wm-flow-hero .wm-task{z-index:2;width:36%;min-height:94px;background:linear-gradient(145deg,#172c40,#102031);padding:14px 15px}
+    .wm-flow-hero .wm-task small{display:block;color:#aabed4;font-size:11px;line-height:1.4;margin-top:5px}
+    .wm-flow-hero .wm-task:nth-of-type(1){top:7%;left:5%}
+    .wm-flow-hero .wm-task:nth-of-type(2){top:20%;right:2%}
+    .wm-flow-hero .wm-task:nth-of-type(3){top:auto;bottom:13%;left:auto;right:5%}
+    .wm-flow-hero .wm-task:nth-of-type(4){top:auto;bottom:14%;left:2%}
+    .wm-flow-hero .wm-stage-caption{bottom:4px}
+    .wm-flow-hero .wm-flow-detail{min-height:32px;margin:8px 0 0;font-size:13px}
+    @media(max-width:850px){.wm-flow-hero .wm-flow-layout{grid-template-columns:1fr}.wm-flow-hero .wm-flow-stage{min-height:420px}}
+    @media(max-width:480px){.wm-flow-hero .wm-flow-stage{min-height:340px}.wm-flow-hero .wm-task{width:40%;min-height:70px;padding:9px}.wm-flow-hero .wm-task small{font-size:10px}.wm-flow-hero .wm-core{width:92px;height:92px}.wm-flow-hero .wm-core b{font-size:12px}.wm-flow-hero .wm-core small{font-size:7px}}
+    @media(prefers-reduced-motion:reduce){.wm-flow-hero .wm-orbit-signal{animation:none}}
+  </style>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -139,42 +171,23 @@
   </header>
 
   <main>
-    <section class="hero section-wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> REAL ESTATE MARKETING SUPPORT</div>
-        <h1>Real estate support<br>that keeps work <em>moving.</em></h1>
-        <p class="hero-text">Waleed's Marketing Solutions provides reliable customer support, Realtor profile management, and digital marketing assistance for U.S. real estate professionals. Based in Rawalpindi, Pakistan.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#services">Explore services <span>↘</span></a><a class="text-link" href="waleed.html">Meet Waleed <span>↗</span></a><a class="text-link" href="pricing.html">View plans <span>↗</span></a></div>
-        <div class="hero-note hero-proof" aria-label="Relevant experience"><div><strong>2 years</strong><span>Customer Support</span></div><i></i><div><strong>3 years</strong><span>B2B Realtor Support</span></div></div>
-      </div>
-      <div class="hero-art" aria-label="Abstract marketing dashboard illustration">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div>
-        <div class="art-card profile-card"><div class="profile-top"><span class="tiny-label">CAMPAIGN SNAPSHOT</span><span class="live-dot">● LIVE</span></div><div class="profile-avatar">MS</div><div class="profile-title">Your next growth move</div><div class="profile-sub">Built on clear goals and consistent execution</div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="card-footer"><span>Visibility</span><b>↑</b><span>Engagement</span><b>↗</b></div></div>
-        <div class="floating-tag tag-top"><span class="tag-icon">↗</span><span><b>Performance</b><small>Thoughtful, measurable work</small></span></div>
-        <div class="floating-tag tag-bottom"><span class="tag-icon tag-icon-gold">✳</span><span><b>People first</b><small>Support that feels personal</small></span></div>
-        <span class="art-caption">STRATEGY · SUPPORT · MOMENTUM</span>
-      </div>
-    </section>
-
-    <section class="trust-strip"><div class="section-wrap trust-inner"><span>SUPPORTING THE WORK THAT MOVES YOUR BUSINESS FORWARD</span><div><b>Customer support</b><i></i><b>Real estate profiles</b><i></i><b>Digital marketing</b></div></div></section>
-
-    <section class="section-wrap wm-flow" id="realtor-support" aria-labelledby="wm-flow-title">
+    <section class="section-wrap wm-flow wm-flow-hero" id="realtor-support" aria-labelledby="wm-flow-title">
       <div class="wm-flow-layout">
         <div class="wm-flow-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR REAL ESTATE SUPPORT TEAM</div>
-          <h2 id="wm-flow-title">More time for clients.<br><em>Less time on busywork.</em></h2>
-          <p>Waleed’s Marketing Solutions helps realtors keep every part of the day organized. From virtual assistance and listing updates to lead follow-ups, customer support and digital marketing, we handle the work you delegate so you can focus on relationships and closing deals.</p>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> REAL ESTATE VIRTUAL ASSISTANCE</div>
+          <h1 id="wm-flow-title">More time for clients.<br><em>Less time on busywork.</em></h1>
+          <p>Waleed’s Marketing Solutions helps realtors spend more time with clients. We handle virtual assistance, listing updates, lead follow-ups, customer support and digital marketing around your priorities.</p>
           <div class="wm-flow-stat"><strong>Up to 75%</strong><span>potential reduction in routine workload with the right tasks delegated. Actual savings depend on your workflow.</span></div>
-          <a class="button button-light" href="#contact">Discuss your support needs <span>↗</span></a>
+          <div class="wm-hero-actions"><a class="button wm-hero-cta" href="#contact">Discuss your needs <span>↗</span></a><a class="text-link" href="#services">Explore services <span>↘</span></a></div>
         </div>
         <div class="wm-flow-visual">
           <div class="wm-flow-stage" aria-label="Interactive real estate support workflow">
-            <div class="wm-orbit" aria-hidden="true"></div>
-            <div class="wm-core" aria-hidden="true"><b>WA</b><small>SUPPORT</small></div>
-            <button type="button" class="wm-task" aria-pressed="true" data-detail="Manage calendars, organize inboxes and prepare daily priorities."><span>01 · ADMIN</span><b>Virtual assistance</b></button>
-            <button type="button" class="wm-task" aria-pressed="false" data-detail="Organize inquiries and coordinate timely follow-ups with your team."><span>02 · LEADS</span><b>Lead follow-up</b></button>
-            <button type="button" class="wm-task" aria-pressed="false" data-detail="Keep listing details, realtor profiles and marketing materials up to date."><span>03 · LISTINGS</span><b>Listing support</b></button>
-            <button type="button" class="wm-task" aria-pressed="false" data-detail="Coordinate content, campaigns and client communications around your priorities."><span>04 · MARKETING</span><b>Campaign support</b></button>
+            <div class="wm-orbit" aria-hidden="true"><i class="wm-orbit-signal"></i></div>
+            <div class="wm-core" aria-hidden="true"><b>Waleed’s<br>Marketing<br>Solutions</b><small>SUPPORT FLOW</small></div>
+            <button type="button" class="wm-task" aria-pressed="true" data-detail="Manage calendars, organize inboxes and prepare daily priorities."><span>01 · ADMIN</span><b>Virtual assistance</b><small>Calendars, inboxes and admin</small></button>
+            <button type="button" class="wm-task" aria-pressed="false" data-detail="Organize inquiries and coordinate timely follow-ups with your team."><span>02 · LEADS</span><b>Lead follow-up</b><small>Organize inquiries and next steps</small></button>
+            <button type="button" class="wm-task" aria-pressed="false" data-detail="Keep listing details, realtor profiles and marketing materials up to date."><span>03 · LISTINGS</span><b>Listing support</b><small>Keep profiles and listings current</small></button>
+            <button type="button" class="wm-task" aria-pressed="false" data-detail="Coordinate content, campaigns and client communications around your priorities."><span>04 · MARKETING</span><b>Campaign support</b><small>Coordinate content and campaigns</small></button>
             <div class="wm-stage-caption" aria-hidden="true">ILLUSTRATIVE SUPPORT FLOW</div>
           </div>
           <div class="wm-flow-controls"><small>Select a task to explore</small><button type="button" class="wm-pause">Pause rotation</button></div>
@@ -182,6 +195,8 @@
         </div>
       </div>
     </section>
+    <section class="trust-strip"><div class="section-wrap trust-inner"><span>SUPPORTING THE WORK THAT MOVES YOUR BUSINESS FORWARD</span><div><b>Customer support</b><i></i><b>Real estate profiles</b><i></i><b>Digital marketing</b></div></div></section>
+
     <section class="market-analysis section-wrap" id="market-analysis" aria-labelledby="market-analysis-title">
       <div class="market-heading">
         <div>
