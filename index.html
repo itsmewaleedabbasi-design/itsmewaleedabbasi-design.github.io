@@ -159,6 +159,32 @@
     @media(max-width:480px){.wm-flow-hero .wm-flow-stage{min-height:340px}.wm-flow-hero .wm-task{width:40%;min-height:70px;padding:9px}.wm-flow-hero .wm-task small{font-size:10px}.wm-flow-hero .wm-core{width:92px;height:92px}.wm-flow-hero .wm-core b{font-size:12px}.wm-flow-hero .wm-core small{font-size:7px}}
     @media(prefers-reduced-motion:reduce){.wm-flow-hero .wm-orbit-signal{animation:none}}
   </style>
+  <style>
+    .about-preview .about-art {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1462 / 1600;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #101b31;
+    }
+    .about-preview .about-art .about-photo {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: contain;
+      object-position: center;
+      filter: brightness(1.08);
+    }
+    .about-preview .about-art::before,
+    .about-preview .about-art::after { display: none; }
+    .about-preview .about-label { z-index: 1; }
+  </style>
 </head>
 <body class="home-page">
   <header class="site-header">
