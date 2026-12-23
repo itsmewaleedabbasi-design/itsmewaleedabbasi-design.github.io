@@ -120,9 +120,8 @@
     .wm-flow .wm-stage-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#a5bddb;font-size:10px;letter-spacing:.08em}
     .wm-flow .wm-flow-detail{margin:12px 0 0;min-height:54px}
     .wm-flow .wm-flow-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
-    .wm-flow .wm-pause{border:1px solid #385375;border-radius:20px;background:#16263b;color:#c5d8ee;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;cursor:pointer}
     .wm-flow .wm-flow-controls small{color:#9cb0ca;font-size:11px}
-    .wm-flow .wm-task:focus-visible,.wm-flow .wm-pause:focus-visible{outline:2px solid #91bfff;outline-offset:3px}
+    .wm-flow .wm-task:focus-visible{outline:2px solid #91bfff;outline-offset:3px}
     @keyframes wm-orbit-spin{to{transform:rotate(360deg)}}
     @media(max-width:850px){.wm-flow .wm-flow-layout{grid-template-columns:1fr}.wm-flow .wm-flow-stage{min-height:400px}.wm-flow .wm-task b{font-size:16px}}
     @media(max-width:440px){.wm-flow .wm-flow-stage{min-height:340px}.wm-flow .wm-task{padding:10px;width:40%;min-height:66px}.wm-flow .wm-task b{font-size:13px}.wm-flow .wm-core{width:78px;height:78px}.wm-flow .wm-core b{font-size:21px}.wm-flow .wm-core small{font-size:7px}}
@@ -190,7 +189,7 @@
             <button type="button" class="wm-task" aria-pressed="false" data-detail="Coordinate content, campaigns and client communications around your priorities."><span>04 · MARKETING</span><b>Campaign support</b><small>Coordinate content and campaigns</small></button>
             <div class="wm-stage-caption" aria-hidden="true">ILLUSTRATIVE SUPPORT FLOW</div>
           </div>
-          <div class="wm-flow-controls"><small>Select a task to explore</small><button type="button" class="wm-pause">Pause rotation</button></div>
+          <div class="wm-flow-controls"><small>Select a task to explore</small></div>
           <p class="wm-flow-detail">Manage calendars, organize inboxes and prepare daily priorities.</p>
         </div>
       </div>
@@ -329,7 +328,7 @@
 
     <section class="approach-section" id="approach"><div class="section-wrap approach-layout"><div class="approach-intro"><div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> A CLEAR WAY FORWARD</div><h2>Good work starts<br>with a <em>good system.</em></h2><p>Marketing works best when the details are handled with care. Keep the goals clear, the communication consistent, and the next step easy to find.</p><a class="button button-light" href="waleed.html">Learn about Waleed <span>↗</span></a></div><div class="steps"><article><span>01</span><div><h3>Understand the goal</h3><p>Align on your audience, priorities, and the kind of support you need.</p></div><b>↗</b></article><article><span>02</span><div><h3>Organize the work</h3><p>Set up a practical plan for profiles, customer support, and campaigns.</p></div><b>↗</b></article><article><span>03</span><div><h3>Keep improving</h3><p>Review what’s working and keep communication and execution moving.</p></div><b>↗</b></article></div></div></section>
 
-    <section class="section-wrap about-preview"><div class="about-art"><img class="about-photo" src="waleed-office-portrait.png" alt="Waleed Amjad Abbasi in a professional office portrait"><div class="about-label">REAL ESTATE · MARKETING · SUPPORT</div></div><div class="about-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MARKETING SUPPORT PARTNER</div><h2>Meet <em>Waleed</em><br>Amjad Abbasi.</h2><p>I bring 2 years of customer support experience and 3 years of B2B Realtor support. My work includes Realtor profile management, SEO, PPC advertising, lead generation, and day-to-day virtual assistance.</p><a class="button button-dark" href="waleed.html">View profile <span>↗</span></a></div></section>
+    <section class="section-wrap about-preview"><div class="about-art"><img class="about-photo" src="Waleed%2020.jpeg" alt="Waleed Amjad Abbasi in a professional office portrait"><div class="about-label">REAL ESTATE · MARKETING · SUPPORT</div></div><div class="about-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MARKETING SUPPORT PARTNER</div><h2>Meet <em>Waleed</em><br>Amjad Abbasi.</h2><p>I bring 2 years of customer support experience and 3 years of B2B Realtor support. My work includes Realtor profile management, SEO, PPC advertising, lead generation, and day-to-day virtual assistance.</p><a class="button button-dark" href="waleed.html">View profile <span>↗</span></a></div></section>
 
     <section class="home-reviews section-wrap" aria-labelledby="home-reviews-title">
       <div class="home-reviews-heading">
@@ -368,7 +367,6 @@
       if (!section) return;
       const tasks = [...section.querySelectorAll('.wm-task')];
       const detail = section.querySelector('.wm-flow-detail');
-      const pause = section.querySelector('.wm-pause');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       let index = 0, timer = null, paused = reduced.matches;
       function show(i) {
@@ -379,11 +377,9 @@
       function sync() {
         if (timer) clearInterval(timer);
         timer = null;
-        pause.textContent = paused ? 'Resume rotation' : 'Pause rotation';
         if (!paused) timer = setInterval(() => show((index + 1) % tasks.length), 4500);
       }
       tasks.forEach((task, i) => task.addEventListener('click', () => { paused = true; show(i); sync(); }));
-      pause.addEventListener('click', () => { paused = !paused; sync(); });
       reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
       sync();
     })();
