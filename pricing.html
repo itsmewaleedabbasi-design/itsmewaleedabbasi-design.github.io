@@ -13,6 +13,80 @@
   <link rel="stylesheet" href="theme.css?v=offer-bar-20261205-1">
   <script src="script.js?v=free-trial-20261217-1" defer></script>
   <style>.pricing-card-custom{display:none!important}</style>
+  <style>
+    .pricing-section .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      max-width: 900px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+    .pricing-section .pricing-card:not(.pricing-card-custom) {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(24px, 3vw, 36px);
+      border: 1px solid #30445e;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #17263b 0%, #101a29 70%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .22);
+    }
+    .pricing-section .pricing-card-featured:not(.pricing-card-custom) {
+      border-color: #498cff;
+      background: linear-gradient(155deg, #1a3355 0%, #122139 55%, #101a29 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .22), 0 0 30px rgba(53, 126, 255, .13);
+    }
+    .pricing-section .pricing-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pricing-section .pricing-card h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -1.8px;
+      margin: 0 0 10px;
+      color: #f4f8ff;
+    }
+    .pricing-section .plan-summary,
+    .pricing-section .plan-period { color: #b7c8dd; }
+    .pricing-section .plan-summary { line-height: 1.6; }
+    .pricing-section .plan-price {
+      color: #f4f8ff;
+      font-size: clamp(46px, 5vw, 62px);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.12;
+      margin-top: 20px;
+    }
+    .pricing-section .pricing-card-featured .plan-price { color: #8bbcff; }
+    .pricing-section .plan-features { flex: 1; margin-bottom: 26px; }
+    .pricing-section .pricing-card .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: auto;
+      border-radius: 12px;
+      min-height: 48px;
+    }
+    .pricing-section .pricing-card-featured .button {
+      background: #3478f6;
+      border-color: #3478f6;
+      color: #fff;
+    }
+    .pricing-section .pricing-card-featured .button:hover { background: #2565da; }
+    .pricing-hero p { color: #b7c8dd; }
+    .pricing-section .pricing-note { max-width: 900px; margin: 26px auto 0; }
+    @media (max-width: 740px) {
+      .pricing-section .pricing-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; gap: 18px; }
+    }
+  </style>
 <link rel="icon" href="waleed-abbasi-favicon.png" type="image/png" sizes="512x512"></head>
 <body>
   <header class="site-header">
